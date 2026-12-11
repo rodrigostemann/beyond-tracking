@@ -1,0 +1,104 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Beyond Tracking 6.0.0\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Settings"
+msgstr "Ajustes"
+
+msgid "WhatsApp click"
+msgstr "Clic en WhatsApp"
+
+msgid "Phone call click"
+msgstr "Clic en llamada telefónica"
+
+msgid "Email click"
+msgstr "Clic en correo electrónico"
+
+msgid "Form submission"
+msgstr "Envío de formulario"
+
+msgid "Base IDs"
+msgstr "ID base"
+
+msgid "GA4 Measurement ID"
+msgstr "ID de GA4"
+
+msgid "Google Ads global ID"
+msgstr "ID global de Google Ads"
+
+msgid "Meta (Facebook) Pixel ID"
+msgstr "ID de Meta (Facebook) Pixel"
+
+msgid "Debug mode (admins only)"
+msgstr "Modo debug (solo administradores)"
+
+msgid "Print %s for every event"
+msgstr "Imprimir %s en cada evento"
+
+msgid "GA4 event name"
+msgstr "Nombre del evento GA4"
+
+msgid "Google Ads \"send_to\""
+msgstr "\"send_to\" de Google Ads"
+
+msgid "Selectors"
+msgstr "Selectores"
+
+msgid "Extra WhatsApp selectors"
+msgstr "Selectores extra de WhatsApp"
+
+msgid "For chatbots or custom WhatsApp buttons that are not a wa.me link or Joinchat. Separate with commas."
+msgstr "Para chatbots o botones de WhatsApp propios que no son un enlace wa.me ni Joinchat. Separar con coma."
+
+msgid "Form CSS selector"
+msgstr "Selector CSS del formulario"
+
+msgid "With Contact Form 7 (a selector containing \"wpcf7\") only successful submissions are counted."
+msgstr "Con Contact Form 7 (un selector que contenga \"wpcf7\") solo se cuentan los envíos exitosos."
+
+msgid "Meta-only forms"
+msgstr "Formularios solo para Meta"
+
+msgid "For forms that are not sales leads but feed a Meta campaign, such as a job application. They send the event to the Pixel and an informational event to GA4. <strong>They never send a Google Ads conversion.</strong> Do not mark the GA4 event as a key event."
+msgstr "Para formularios que no son leads de venta pero que alimentan una campaña de Meta, como una postulación de empleo. Envían el evento al Pixel y un evento informativo a GA4. <strong>Nunca envían conversión a Google Ads.</strong> No marcar el evento de GA4 como evento clave."
+
+msgid "CSS selector"
+msgstr "Selector CSS"
+
+msgid "Do not repeat a form that is already in the form selector above: it would be counted twice."
+msgstr "No repetir aquí un formulario que ya esté en el selector de arriba: se contaría dos veces."
+
+msgid "Pixel event"
+msgstr "Evento del Pixel"
+
+msgid "The event the Meta campaign optimizes for. Standard events: <code>SubmitApplication</code>, <code>Contact</code>, <code>Lead</code>, <code>CompleteRegistration</code>. Any other name is sent as a custom event. Several events can be separated by commas, e.g. during a transition: <code>SubmitApplication, Contact</code>. Note: the main form already sends <code>Contact</code> and WhatsApp sends <code>Lead</code>; repeating them here mixes the counts in Meta."
+msgstr "El evento al que optimiza la campaña de Meta. Eventos estándar: <code>SubmitApplication</code>, <code>Contact</code>, <code>Lead</code>, <code>CompleteRegistration</code>. Cualquier otro nombre se envía como evento personalizado. Se pueden poner varios separados por coma, por ejemplo durante una transición: <code>SubmitApplication, Contact</code>. Ojo: el formulario principal ya envía <code>Contact</code> y WhatsApp envía <code>Lead</code>; repetirlos aquí mezcla los conteos en Meta."
+
+msgid "GA4 event (informational)"
+msgstr "Evento GA4 (informativo)"
+
+msgid "Leave empty to send nothing to GA4."
+msgstr "Vacío = no se envía nada a GA4."
+
+msgid "WooCommerce purchase"
+msgstr "Compra en WooCommerce"
+
+msgid "E-commerce funnel"
+msgstr "Embudo de e-commerce"
+
+msgid "Send <code>view_item</code>, <code>add_to_cart</code> and <code>begin_checkout</code> to GA4/Ads, and <code>ViewContent</code>, <code>AddToCart</code> and <code>InitiateCheckout</code> to the Pixel"
+msgstr "Enviar <code>view_item</code>, <code>add_to_cart</code> y <code>begin_checkout</code> a GA4/Ads, y <code>ViewContent</code>, <code>AddToCart</code> e <code>InitiateCheckout</code> al Pixel"
+
+msgid "WooCommerce is not active. Activate it to enable sales tracking."
+msgstr "WooCommerce está desactivado. Actívalo para habilitar el seguimiento de ventas."
+
+msgid "Beyond Tracking"
+msgstr "Beyond Tracking"
+
+msgid "Adds GA4, Google Ads and Meta Pixel, tracks clicks (WhatsApp, phone, email, forms) and the full WooCommerce funnel (product view, cart, checkout, purchase). Built at Beyond Agency."
+msgstr "Inserta GA4, Google Ads y Meta Pixel, rastrea clics (WhatsApp, teléfono, correo, formularios) y el embudo completo de WooCommerce (ver producto, carrito, checkout, compra). Desarrollado en Beyond Agency."
