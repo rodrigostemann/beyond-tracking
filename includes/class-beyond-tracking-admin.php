@@ -218,6 +218,7 @@ class Beyond_Tracking_Admin {
 			</form>
 
 			<?php $this->panel_health( $checks ); ?>
+			<?php Beyond_Tracking_Credit::render(); ?>
 		</div>
 		<?php
 	}

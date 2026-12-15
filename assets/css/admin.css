@@ -808,6 +808,7 @@
 
 .bt-stack {
 	display: grid;
+	grid-template-columns: minmax(0, 1fr);
 	gap: 12px;
 }
 
@@ -923,6 +924,7 @@
 /* Collapsible cards */
 
 .bt-fold {
+	min-width: 0;
 	padding: 0;
 }
 
@@ -1269,4 +1271,26 @@
 	.bt-pills {
 		display: none;
 	}
+}
+
+/* Agency credit */
+
+.beyond-credit {
+	margin: 32px 0 8px;
+	color: #646970;
+	font-size: 13px;
+	line-height: 1.6;
+	text-align: center;
+}
+
+.beyond-credit a {
+	color: #6e5cf6;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.beyond-credit a:hover,
+.beyond-credit a:focus {
+	color: #5847e0;
+	text-decoration: underline;
 }

@@ -63,6 +63,7 @@ includes/
   class-beyond-tracking-woocommerce.php     E-commerce funnel and purchase
   class-beyond-tracking-server.php          Conversions API, Measurement Protocol, REST endpoint, log
   class-beyond-tracking-source.php          Lead source in form emails
+  class-beyond-tracking-credit.php          "Made by Beyond Agency" line and plugins-list link
   class-beyond-tracking-diagnostics.php     Setup checks and homepage check
 assets/js/events.js                         Click and form listeners (delegated), lead source cookie
 assets/js/admin.js                          Settings screen

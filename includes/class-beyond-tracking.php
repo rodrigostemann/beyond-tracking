@@ -30,6 +30,7 @@ final class Beyond_Tracking {
 		$this->options = new Beyond_Tracking_Options();
 
 		add_action( 'init', array( $this, 'load_textdomain' ) );
+		Beyond_Tracking_Credit::init();
 
 		if ( is_admin() ) {
 			( new Beyond_Tracking_Admin( $this->options ) )->register();

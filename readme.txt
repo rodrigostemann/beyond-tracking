@@ -4,7 +4,7 @@ Tags: google analytics, ga4, google ads, meta pixel, conversions api
 Requires at least: 5.8
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 7.0.0
+Stable tag: 7.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -40,6 +40,11 @@ Built by Rodrigo Stemann at Beyond Agency.
 3. Go to Settings → Beyond Tracking and enter your GA4 Measurement ID.
 
 == Changelog ==
+
+= 7.0.1 =
+* Beyond wordmark in the settings header; the server APIs counter is gone.
+* Fix: the cards in the APIs tab no longer stretch past the page on narrower screens.
+* "Made by Beyond Agency" line at the foot of the screen and a "Custom development" link in the plugins list.
 
 = 7.0.0 =
 * New settings screen: tabs, collapsible cards, iPhone-style switches and a frosted violet header with a setup score.
