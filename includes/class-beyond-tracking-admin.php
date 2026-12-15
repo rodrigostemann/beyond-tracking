@@ -137,8 +137,8 @@ class Beyond_Tracking_Admin {
 			<section class="bt-hero">
 				<div class="bt-hero-top">
 					<div class="bt-brand">
-						<span class="bt-logo" aria-hidden="true"><?php echo self::icon( 'target' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
-						<h2>Beyond Tracking</h2>
+						<img class="bt-wordmark" src="<?php echo esc_url( plugins_url( 'assets/img/beyond-logo.svg', BEYOND_TRACKING_FILE ) ); ?>" alt="Beyond" width="124" height="32">
+						<h2>Tracking</h2>
 						<span class="bt-chip">v<?php echo esc_html( BEYOND_TRACKING_VERSION ); ?></span>
 					</div>
 				</div>
