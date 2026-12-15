@@ -1,104 +1,875 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Beyond Tracking 6.0.0\n"
+"Project-Id-Version: Beyond Tracking 7.0.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-15 11:36-0300\n"
 "Language: es_ES\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#: includes/class-beyond-tracking-admin.php:55
 msgid "Settings"
 msgstr "Ajustes"
 
-msgid "WhatsApp click"
-msgstr "Clic en WhatsApp"
+#: includes/class-beyond-tracking-admin.php:72
+msgid "Saving…"
+msgstr "Guardando…"
 
-msgid "Phone call click"
-msgstr "Clic en llamada telefónica"
+#: includes/class-beyond-tracking-admin.php:73
+msgid "Testing…"
+msgstr "Probando…"
 
-msgid "Email click"
-msgstr "Clic en correo electrónico"
+#: includes/class-beyond-tracking-admin.php:74
+msgid "Opening the homepage…"
+msgstr "Abriendo la portada…"
 
-msgid "Form submission"
-msgstr "Envío de formulario"
+#: includes/class-beyond-tracking-admin.php:75
+msgid "Save your changes first: the test uses the saved settings."
+msgstr "Guarda los cambios primero: la prueba usa los ajustes guardados."
 
-msgid "Base IDs"
-msgstr "ID base"
+#: includes/class-beyond-tracking-admin.php:76
+msgid "Unexpected response. Try again in a moment."
+msgstr "Respuesta inesperada. Inténtalo de nuevo en un momento."
 
+#: includes/class-beyond-tracking-admin.php:77
+msgid "It will be deleted when you save."
+msgstr "Se borrará al guardar."
+
+#: includes/class-beyond-tracking-admin.php:78
+msgid "Clear the log?"
+msgstr "¿Vaciar el registro?"
+
+#: includes/class-beyond-tracking-admin.php:91
+msgid "Not allowed."
+msgstr "No permitido."
+
+#. translators: 1: server-side connections turned on, 2: total.
+#: includes/class-beyond-tracking-admin.php:148
+#, php-format
+msgid "Server APIs: %1$d of %2$d"
+msgstr "APIs de servidor: %1$d de %2$d"
+
+#. translators: 1: checks passed, 2: total checks.
+#: includes/class-beyond-tracking-admin.php:160
+#, php-format
+msgid "<strong>%1$d</strong> of %2$d checks in order"
+msgstr "<strong>%1$d</strong> de %2$d revisiones en orden"
+
+#. translators: %d: number of things to review.
+#: includes/class-beyond-tracking-admin.php:167
+#, php-format
+msgid "%d thing to review in Diagnostics."
+msgid_plural "%d things to review in Diagnostics."
+msgstr[0] "%d cosa por revisar en Diagnóstico."
+msgstr[1] "%d cosas por revisar en Diagnóstico."
+
+#: includes/class-beyond-tracking-admin.php:168
+msgid "Everything is set up. Nice work."
+msgstr "Todo está configurado. Buen trabajo."
+
+#: includes/class-beyond-tracking-admin.php:172
+msgid "Open Diagnostics"
+msgstr "Ver diagnóstico"
+
+#: includes/class-beyond-tracking-admin.php:179
+#: includes/class-beyond-tracking-admin.php:181
+msgid "Not set up"
+msgstr "Sin configurar"
+
+#: includes/class-beyond-tracking-admin.php:179
+msgid "debug mode on"
+msgstr "modo depuración activo"
+
+#: includes/class-beyond-tracking-admin.php:179
+msgid "Analytics"
+msgstr "Analítica"
+
+#. translators: %d: number of Google Ads conversions.
+#: includes/class-beyond-tracking-admin.php:181
+#, php-format
+msgid "%d conversion"
+msgid_plural "%d conversions"
+msgstr[0] "%d conversión"
+msgstr[1] "%d conversiones"
+
+#: includes/class-beyond-tracking-admin.php:181
+msgid "optional"
+msgstr "opcional"
+
+#: includes/class-beyond-tracking-admin.php:182
+msgid "Pixel on"
+msgstr "Pixel activo"
+
+#: includes/class-beyond-tracking-admin.php:182
+msgid "No Pixel"
+msgstr "Sin Pixel"
+
+#: includes/class-beyond-tracking-admin.php:182
+msgid "+ Conversions API"
+msgstr "+ API de conversiones"
+
+#: includes/class-beyond-tracking-admin.php:182
+msgid "browser only"
+msgstr "solo navegador"
+
+#. translators: %d: number of failed events.
+#: includes/class-beyond-tracking-admin.php:184
+msgid "Server events"
+msgstr "Eventos por servidor"
+
+#: includes/class-beyond-tracking-admin.php:184
+#, php-format
+msgid "%d error · 24 h"
+msgid_plural "%d errors · 24 h"
+msgstr[0] "%d error · 24 h"
+msgstr[1] "%d errores · 24 h"
+
+#: includes/class-beyond-tracking-admin.php:184
+msgid "last 24 h"
+msgstr "últimas 24 h"
+
+#: includes/class-beyond-tracking-admin.php:193
+msgid "General"
+msgstr "General"
+
+#: includes/class-beyond-tracking-admin.php:194
+msgid "Conversions"
+msgstr "Conversiones"
+
+#: includes/class-beyond-tracking-admin.php:197
+msgid "Store"
+msgstr "Tienda"
+
+#: includes/class-beyond-tracking-admin.php:199
+msgid "APIs"
+msgstr "APIs"
+
+#: includes/class-beyond-tracking-admin.php:200
+msgid "Privacy & source"
+msgstr "Privacidad y origen"
+
+#: includes/class-beyond-tracking-admin.php:201
+msgid "Diagnostics"
+msgstr "Diagnóstico"
+
+#: includes/class-beyond-tracking-admin.php:222
+msgid "Changes apply to the site when you save."
+msgstr "Los cambios se aplican al sitio cuando guardas."
+
+#: includes/class-beyond-tracking-admin.php:223
+msgid "Save changes"
+msgstr "Guardar cambios"
+
+#: includes/class-beyond-tracking-admin.php:240
+msgid "The accounts this site sends data to. GA4 is the only one required."
+msgstr "Las cuentas a las que este sitio envía datos. Solo GA4 es obligatoria."
+
+#: includes/class-beyond-tracking-admin.php:243
 msgid "GA4 Measurement ID"
 msgstr "ID de GA4"
 
-msgid "Google Ads global ID"
-msgstr "ID global de Google Ads"
+#: includes/class-beyond-tracking-admin.php:243
+msgid "GA4 → Admin → Data streams → your website."
+msgstr "GA4 → Administrar → Flujos de datos → tu sitio web."
 
-msgid "Meta (Facebook) Pixel ID"
-msgstr "ID de Meta (Facebook) Pixel"
+#: includes/class-beyond-tracking-admin.php:244
+msgid "Google Ads ID"
+msgstr "ID de Google Ads"
 
-msgid "Debug mode (admins only)"
-msgstr "Modo debug (solo administradores)"
+#: includes/class-beyond-tracking-admin.php:244
+msgid "Google Ads → Goals → Conversions → a conversion → Tag setup. The part before the slash."
+msgstr "Google Ads → Objetivos → Conversiones → una conversión → Configuración de la etiqueta. La parte antes de la barra."
 
-msgid "Print %s for every event"
-msgstr "Imprimir %s en cada evento"
+#: includes/class-beyond-tracking-admin.php:245
+msgid "Meta Pixel ID"
+msgstr "ID del Pixel de Meta"
 
-msgid "GA4 event name"
-msgstr "Nombre del evento GA4"
+#: includes/class-beyond-tracking-admin.php:245
+msgid "Events Manager → Data sources → your Pixel (dataset)."
+msgstr "Administrador de eventos → Orígenes de datos → tu Pixel (conjunto de datos)."
 
-msgid "Google Ads \"send_to\""
-msgstr "\"send_to\" de Google Ads"
+#: includes/class-beyond-tracking-admin.php:249
+msgid "Debug mode"
+msgstr "Modo depuración"
 
-msgid "Selectors"
-msgstr "Selectores"
+#: includes/class-beyond-tracking-admin.php:250
+msgid "Only for logged-in administrators: every event is printed in the browser console and their visits appear in GA4 DebugView. Visitors never see it."
+msgstr "Solo para administradores conectados: cada evento se muestra en la consola del navegador y sus visitas aparecen en DebugView de GA4. Los visitantes nunca lo ven."
 
-msgid "Extra WhatsApp selectors"
-msgstr "Selectores extra de WhatsApp"
+#: includes/class-beyond-tracking-admin.php:263
+msgid "Each interaction goes to GA4 with its event name and, with a label, counts as a Google Ads conversion. The Meta Pixel gets the matching standard event."
+msgstr "Cada interacción llega a GA4 con su nombre de evento y, con una etiqueta, cuenta como conversión de Google Ads. El Pixel de Meta recibe el evento estándar que corresponde."
 
-msgid "For chatbots or custom WhatsApp buttons that are not a wa.me link or Joinchat. Separate with commas."
-msgstr "Para chatbots o botones de WhatsApp propios que no son un enlace wa.me ni Joinchat. Separar con coma."
+#: includes/class-beyond-tracking-admin.php:266
+msgid "WhatsApp"
+msgstr "WhatsApp"
 
+#: includes/class-beyond-tracking-admin.php:266
+msgid "Counts only when WhatsApp actually opens: wa.me links, Joinchat opening the chat or your own selectors."
+msgstr "Cuenta solo cuando WhatsApp se abre de verdad: enlaces wa.me, Joinchat al abrir el chat o tus propios selectores."
+
+#: includes/class-beyond-tracking-admin.php:268
+msgid "Extra selectors"
+msgstr "Selectores extra"
+
+#: includes/class-beyond-tracking-admin.php:268
+msgid "Chatbots or buttons that open WhatsApp without a wa.me link. Separate with commas."
+msgstr "Chatbots o botones que abren WhatsApp sin un enlace wa.me. Separados por comas."
+
+#: includes/class-beyond-tracking-admin.php:271
+msgid "Phone call"
+msgstr "Llamada"
+
+#: includes/class-beyond-tracking-admin.php:271
+msgid "Any tel: link, including floating call buttons."
+msgstr "Cualquier enlace tel:, incluidos los botones flotantes de llamada."
+
+#: includes/class-beyond-tracking-admin.php:275
+msgid "Email"
+msgstr "Correo"
+
+#: includes/class-beyond-tracking-admin.php:275
+msgid "Any mailto: link. Contact forms are counted separately."
+msgstr "Cualquier enlace mailto:. Los formularios de contacto se cuentan aparte."
+
+#: includes/class-beyond-tracking-admin.php:279
+msgid "Contact form"
+msgstr "Formulario de contacto"
+
+#: includes/class-beyond-tracking-admin.php:279
+msgid "Counted once the form is sent. With Contact Form 7, only when the message really went out."
+msgstr "Se cuenta cuando el formulario se envía. Con Contact Form 7, solo cuando el mensaje salió de verdad."
+
+#. translators: 1: form plugin name, 2: CSS selector.
+#: includes/class-beyond-tracking-admin.php:284
+#, php-format
+msgid "Use %2$s (%1$s detected)"
+msgstr "Usar %2$s (%1$s detectado)"
+
+#: includes/class-beyond-tracking-admin.php:286
 msgid "Form CSS selector"
 msgstr "Selector CSS del formulario"
 
-msgid "With Contact Form 7 (a selector containing \"wpcf7\") only successful submissions are counted."
-msgstr "Con Contact Form 7 (un selector que contenga \"wpcf7\") solo se cuentan los envíos exitosos."
+#: includes/class-beyond-tracking-admin.php:286
+msgid "Which forms count as leads. With Contact Form 7 use a selector that contains \"wpcf7\"."
+msgstr "Qué formularios cuentan como lead. Con Contact Form 7 usa un selector que contenga \"wpcf7\"."
 
+#: includes/class-beyond-tracking-admin.php:289
 msgid "Meta-only forms"
 msgstr "Formularios solo para Meta"
 
-msgid "For forms that are not sales leads but feed a Meta campaign, such as a job application. They send the event to the Pixel and an informational event to GA4. <strong>They never send a Google Ads conversion.</strong> Do not mark the GA4 event as a key event."
-msgstr "Para formularios que no son leads de venta pero que alimentan una campaña de Meta, como una postulación de empleo. Envían el evento al Pixel y un evento informativo a GA4. <strong>Nunca envían conversión a Google Ads.</strong> No marcar el evento de GA4 como evento clave."
+#: includes/class-beyond-tracking-admin.php:289
+msgid "Forms that are not sales leads but feed a Meta campaign, such as job applications. Never a Google Ads conversion."
+msgstr "Formularios que no son leads de venta pero alimentan una campaña de Meta, como postulaciones a empleo. Nunca son conversión de Google Ads."
 
+#: includes/class-beyond-tracking-admin.php:293
 msgid "CSS selector"
 msgstr "Selector CSS"
 
-msgid "Do not repeat a form that is already in the form selector above: it would be counted twice."
-msgstr "No repetir aquí un formulario que ya esté en el selector de arriba: se contaría dos veces."
+#: includes/class-beyond-tracking-admin.php:293
+msgid "Do not repeat a form from the contact form selector: it would count twice."
+msgstr "No repitas un formulario del selector de contacto: contaría dos veces."
 
+#: includes/class-beyond-tracking-admin.php:294
 msgid "Pixel event"
 msgstr "Evento del Pixel"
 
-msgid "The event the Meta campaign optimizes for. Standard events: <code>SubmitApplication</code>, <code>Contact</code>, <code>Lead</code>, <code>CompleteRegistration</code>. Any other name is sent as a custom event. Several events can be separated by commas, e.g. during a transition: <code>SubmitApplication, Contact</code>. Note: the main form already sends <code>Contact</code> and WhatsApp sends <code>Lead</code>; repeating them here mixes the counts in Meta."
-msgstr "El evento al que optimiza la campaña de Meta. Eventos estándar: <code>SubmitApplication</code>, <code>Contact</code>, <code>Lead</code>, <code>CompleteRegistration</code>. Cualquier otro nombre se envía como evento personalizado. Se pueden poner varios separados por coma, por ejemplo durante una transición: <code>SubmitApplication, Contact</code>. Ojo: el formulario principal ya envía <code>Contact</code> y WhatsApp envía <code>Lead</code>; repetirlos aquí mezcla los conteos en Meta."
+#: includes/class-beyond-tracking-admin.php:294
+msgid "Standard events: SubmitApplication, Contact, Lead, CompleteRegistration. Others go as custom events. Several separated by commas."
+msgstr "Eventos estándar: SubmitApplication, Contact, Lead, CompleteRegistration. Los demás van como eventos personalizados. Varios separados por comas."
 
+#: includes/class-beyond-tracking-admin.php:295
 msgid "GA4 event (informational)"
 msgstr "Evento GA4 (informativo)"
 
-msgid "Leave empty to send nothing to GA4."
-msgstr "Vacío = no se envía nada a GA4."
+#: includes/class-beyond-tracking-admin.php:295
+msgid "Leave empty to send nothing to GA4. Do not mark it as a key event."
+msgstr "Déjalo vacío para no enviar nada a GA4. No lo marques como evento clave."
 
-msgid "WooCommerce purchase"
-msgstr "Compra en WooCommerce"
+#: includes/class-beyond-tracking-admin.php:309
+msgid "WooCommerce: the purchase with its value and products, and the steps before it."
+msgstr "WooCommerce: la compra con su valor y productos, y los pasos previos."
 
-msgid "E-commerce funnel"
-msgstr "Embudo de e-commerce"
+#: includes/class-beyond-tracking-admin.php:312
+msgid "Purchase"
+msgstr "Compra"
 
-msgid "Send <code>view_item</code>, <code>add_to_cart</code> and <code>begin_checkout</code> to GA4/Ads, and <code>ViewContent</code>, <code>AddToCart</code> and <code>InitiateCheckout</code> to the Pixel"
-msgstr "Enviar <code>view_item</code>, <code>add_to_cart</code> y <code>begin_checkout</code> a GA4/Ads, y <code>ViewContent</code>, <code>AddToCart</code> e <code>InitiateCheckout</code> al Pixel"
+#: includes/class-beyond-tracking-admin.php:312
+msgid "On the thank-you page, once per order, with the order value, the products and the customer data for enhanced conversions."
+msgstr "En la página de gracias, una vez por pedido, con el valor del pedido, los productos y los datos del cliente para las conversiones mejoradas."
 
-msgid "WooCommerce is not active. Activate it to enable sales tracking."
-msgstr "WooCommerce está desactivado. Actívalo para habilitar el seguimiento de ventas."
+#: includes/class-beyond-tracking-admin.php:316
+#: includes/class-beyond-tracking-admin.php:681
+msgid "GA4 event name"
+msgstr "Nombre del evento GA4"
 
-msgid "Beyond Tracking"
-msgstr "Beyond Tracking"
+#: includes/class-beyond-tracking-admin.php:316
+msgid "Empty = purchase (recommended)."
+msgstr "Vacío = purchase (recomendado)."
 
-msgid "Adds GA4, Google Ads and Meta Pixel, tracks clicks (WhatsApp, phone, email, forms) and the full WooCommerce funnel (product view, cart, checkout, purchase). Built at Beyond Agency."
-msgstr "Inserta GA4, Google Ads y Meta Pixel, rastrea clics (WhatsApp, teléfono, correo, formularios) y el embudo completo de WooCommerce (ver producto, carrito, checkout, compra). Desarrollado en Beyond Agency."
+#: includes/class-beyond-tracking-admin.php:317
+#: includes/class-beyond-tracking-admin.php:682
+msgid "Google Ads label (send_to)"
+msgstr "Etiqueta de Google Ads (send_to)"
+
+#: includes/class-beyond-tracking-admin.php:317
+#: includes/class-beyond-tracking-admin.php:682
+msgid "Empty = no Google Ads conversion."
+msgstr "Vacío = sin conversión de Google Ads."
+
+#: includes/class-beyond-tracking-admin.php:329
+msgid "Sales funnel"
+msgstr "Embudo de venta"
+
+#: includes/class-beyond-tracking-admin.php:330
+msgid "Product view, add to cart and checkout: view_item, add_to_cart and begin_checkout in GA4; ViewContent, AddToCart and InitiateCheckout in the Pixel."
+msgstr "Vista de producto, agregar al carro y pago: view_item, add_to_cart y begin_checkout en GA4; ViewContent, AddToCart e InitiateCheckout en el Pixel."
+
+#: includes/class-beyond-tracking-admin.php:343
+msgid "Server-side connections. They recover the conversions that browsers block (Safari, ad blockers) and give the ad platforms better data. Each one works on its own."
+msgstr "Conexiones desde el servidor. Recuperan las conversiones que bloquean los navegadores (Safari, bloqueadores de anuncios) y dan mejores datos a las plataformas. Cada una funciona por separado."
+
+#: includes/class-beyond-tracking-admin.php:347
+msgid "Meta Conversions API"
+msgstr "API de conversiones de Meta"
+
+#: includes/class-beyond-tracking-admin.php:347
+msgid "Sends the Pixel events from the server too: WhatsApp, calls, email, forms and purchases. Meta keeps one of each pair, so nothing counts twice."
+msgstr "Envía los eventos del Pixel también desde el servidor: WhatsApp, llamadas, correo, formularios y compras. Meta se queda con uno de cada par, así que nada cuenta doble."
+
+#: includes/class-beyond-tracking-admin.php:351
+msgid "Access token"
+msgstr "Token de acceso"
+
+#: includes/class-beyond-tracking-admin.php:351
+msgid "Events Manager → your Pixel → Settings → Conversions API → Generate access token."
+msgstr "Administrador de eventos → tu Pixel → Configuración → API de conversiones → Generar token de acceso."
+
+#: includes/class-beyond-tracking-admin.php:352
+msgid "Test event code (optional)"
+msgstr "Código de eventos de prueba (opcional)"
+
+#: includes/class-beyond-tracking-admin.php:352
+msgid "From Events Manager → Test events. While it is here, events only go to that tab: remove it when you finish."
+msgstr "Sale de Administrador de eventos → Probar eventos. Mientras esté aquí, los eventos solo llegan a esa pestaña: bórralo al terminar."
+
+#: includes/class-beyond-tracking-admin.php:356
+msgid "Email and phone from the form are hashed (SHA-256) before leaving the site."
+msgstr "El correo y el teléfono del formulario se cifran (SHA-256) antes de salir del sitio."
+
+#: includes/class-beyond-tracking-admin.php:357
+msgid "Purchases are sent when the order is paid, even if the customer never returns to the thank-you page."
+msgstr "Las compras se envían cuando el pedido se paga, aunque el cliente nunca vuelva a la página de gracias."
+
+#: includes/class-beyond-tracking-admin.php:358
+msgid "Requires the Meta Pixel ID in General."
+msgstr "Requiere el ID del Pixel de Meta en General."
+
+#: includes/class-beyond-tracking-admin.php:365
+msgid "Google Ads enhanced conversions"
+msgstr "Conversiones mejoradas de Google Ads"
+
+#: includes/class-beyond-tracking-admin.php:365
+msgid "Adds the email and phone typed in the contact form to the conversion. Google receives them hashed and matches them with signed-in users: more conversions attributed to your ads."
+msgstr "Agrega a la conversión el correo y el teléfono escritos en el formulario. Google los recibe cifrados y los cruza con usuarios conectados: más conversiones atribuidas a tus anuncios."
+
+#: includes/class-beyond-tracking-admin.php:368
+msgid "Default country code"
+msgstr "Código de país por defecto"
+
+#: includes/class-beyond-tracking-admin.php:368
+msgid "For phones typed without a country code. Chile 56, Peru 51, Mexico 52, Spain 34."
+msgstr "Para teléfonos escritos sin código de país. Chile 56, Perú 51, México 52, España 34."
+
+#: includes/class-beyond-tracking-admin.php:371
+msgid "In Google Ads: Goals → Settings → Enhanced conversions for leads → turn it on and choose \"Google tag\"."
+msgstr "En Google Ads: Objetivos → Configuración → Conversiones avanzadas de clientes potenciales → actívalo y elige \"Etiqueta de Google\"."
+
+#: includes/class-beyond-tracking-admin.php:372
+msgid "WooCommerce purchases already send the customer data."
+msgstr "Las compras de WooCommerce ya envían los datos del cliente."
+
+#: includes/class-beyond-tracking-admin.php:373
+msgid "Requires the Google Ads ID in General. No token needed."
+msgstr "Requiere el ID de Google Ads en General. No necesita token."
+
+#: includes/class-beyond-tracking-admin.php:379
+msgid "GA4 Measurement Protocol"
+msgstr "Measurement Protocol de GA4"
+
+#: includes/class-beyond-tracking-admin.php:379
+msgid "WooCommerce purchases that the browser could not send (closed tab, payment page that never came back) reach GA4 from the server 20 minutes later."
+msgstr "Las compras de WooCommerce que el navegador no alcanzó a enviar (pestaña cerrada, pasarela de pago que nunca volvió) llegan a GA4 desde el servidor 20 minutos después."
+
+#: includes/class-beyond-tracking-admin.php:382
+msgid "API secret"
+msgstr "Secreto de la API"
+
+#: includes/class-beyond-tracking-admin.php:382
+msgid "GA4 → Admin → Data streams → your website → Measurement Protocol API secrets → Create."
+msgstr "GA4 → Administrar → Flujos de datos → tu sitio web → Secretos de la API de Measurement Protocol → Crear."
+
+#: includes/class-beyond-tracking-admin.php:385
+msgid "Purchases the thank-you page already sent are skipped, so GA4 never counts one twice."
+msgstr "Las compras que la página de gracias ya envió se omiten, así que GA4 nunca cuenta una dos veces."
+
+#: includes/class-beyond-tracking-admin.php:386
+msgid "Only WooCommerce purchases. Requires the GA4 Measurement ID in General."
+msgstr "Solo compras de WooCommerce. Requiere el ID de medición de GA4 en General."
+
+#. translators: %s: cookie banner plugin name.
+#: includes/class-beyond-tracking-admin.php:401
+#, php-format
+msgid "%s detected"
+msgstr "%s detectado"
+
+#: includes/class-beyond-tracking-admin.php:402
+msgid "No known cookie banner active"
+msgstr "No hay un banner de cookies conocido activo"
+
+#: includes/class-beyond-tracking-admin.php:404
+#: includes/class-beyond-tracking-source.php:109
+msgid "Lead source"
+msgstr "Origen del lead"
+
+#: includes/class-beyond-tracking-admin.php:424
+msgid "Wait for cookie consent"
+msgstr "Esperar el consentimiento de cookies"
+
+#: includes/class-beyond-tracking-admin.php:425
+msgid "GA4, Google Ads and the Pixel start without cookies (Google Consent Mode v2) and switch on when the visitor accepts in the cookie banner. Google models the conversions of those who decline. Works with Complianz, CookieYes, Cookiebot and GDPR Cookie Compliance."
+msgstr "GA4, Google Ads y el Pixel parten sin cookies (Consent Mode v2 de Google) y se activan cuando el visitante acepta en el banner de cookies. Google estima las conversiones de quienes rechazan. Funciona con Complianz, CookieYes, Cookiebot y GDPR Cookie Compliance."
+
+#: includes/class-beyond-tracking-admin.php:432
+msgid "Lead source in form emails"
+msgstr "Origen del lead en los correos de formularios"
+
+#: includes/class-beyond-tracking-admin.php:433
+msgid "Remembers where each visitor came from (campaign, Google or Meta ad, search, another site) and adds it at the end of the email every contact form sends. The auto-reply to the visitor is left alone."
+msgstr "Recuerda de dónde llegó cada visitante (campaña, anuncio de Google o Meta, búsqueda, otro sitio) y lo agrega al final del correo que envía cada formulario. La respuesta automática al visitante no se toca."
+
+#: includes/class-beyond-tracking-admin.php:447
+msgid "OK"
+msgstr "OK"
+
+#: includes/class-beyond-tracking-admin.php:448
+msgid "Review"
+msgstr "Revisar"
+
+#: includes/class-beyond-tracking-admin.php:449
+msgid "Fix"
+msgstr "Corregir"
+
+#: includes/class-beyond-tracking-admin.php:450
+msgid "Note"
+msgstr "Nota"
+
+#: includes/class-beyond-tracking-admin.php:464
+msgid "Setup checks"
+msgstr "Revisión de la configuración"
+
+#: includes/class-beyond-tracking-admin.php:476
+msgid "Go"
+msgstr "Ir"
+
+#: includes/class-beyond-tracking-admin.php:486
+msgid "Homepage check"
+msgstr "Revisión de la portada"
+
+#: includes/class-beyond-tracking-admin.php:487
+msgid "Check now"
+msgstr "Revisar ahora"
+
+#: includes/class-beyond-tracking-admin.php:489
+msgid "Opens the homepage as a visitor and counts the tags in it: the same GA4, Ads or Pixel ID loaded twice, tags added by other plugins or the theme, Google Tag Manager."
+msgstr "Abre la portada como un visitante y cuenta las etiquetas: el mismo ID de GA4, Ads o Pixel cargado dos veces, etiquetas agregadas por otros plugins o el tema, Google Tag Manager."
+
+#: includes/class-beyond-tracking-admin.php:497
+msgid "Server events log"
+msgstr "Registro de eventos por servidor"
+
+#: includes/class-beyond-tracking-admin.php:499
+msgid "Clear"
+msgstr "Vaciar"
+
+#: includes/class-beyond-tracking-admin.php:502
+msgid "The last 50 requests to the Meta Conversions API and the GA4 Measurement Protocol, with Meta's or Google's answer."
+msgstr "Los últimos 50 envíos a la API de conversiones de Meta y al Measurement Protocol de GA4, con la respuesta de Meta o Google."
+
+#: includes/class-beyond-tracking-admin.php:508
+msgid "When"
+msgstr "Cuándo"
+
+#: includes/class-beyond-tracking-admin.php:509
+msgid "Where"
+msgstr "Dónde"
+
+#: includes/class-beyond-tracking-admin.php:510
+msgid "Event"
+msgstr "Evento"
+
+#: includes/class-beyond-tracking-admin.php:511
+msgid "Result"
+msgstr "Resultado"
+
+#: includes/class-beyond-tracking-admin.php:520
+msgid "Sent"
+msgstr "Enviado"
+
+#: includes/class-beyond-tracking-admin.php:520
+msgid "Error"
+msgstr "Error"
+
+#: includes/class-beyond-tracking-admin.php:527
+msgid "Nothing yet. Events appear here once an API is on and someone interacts with the site."
+msgstr "Nada todavía. Los eventos aparecen aquí cuando una API está activa y alguien interactúa con el sitio."
+
+#: includes/class-beyond-tracking-admin.php:568
+msgid "Connected"
+msgstr "Conectado"
+
+#: includes/class-beyond-tracking-admin.php:570
+msgid "Check format"
+msgstr "Revisa el formato"
+
+#: includes/class-beyond-tracking-admin.php:633
+msgid "Incomplete"
+msgstr "Incompleto"
+
+#: includes/class-beyond-tracking-admin.php:635
+msgid "Active"
+msgstr "Activo"
+
+#: includes/class-beyond-tracking-admin.php:637
+msgid "On / off"
+msgstr "Activar / desactivar"
+
+#: includes/class-beyond-tracking-admin.php:707
+msgid "Saved. Type a new one to replace it."
+msgstr "Guardado. Escribe uno nuevo para reemplazarlo."
+
+#. translators: %s: last four characters of the saved secret.
+#: includes/class-beyond-tracking-admin.php:714
+#, php-format
+msgid "Saved, ends in %s."
+msgstr "Guardado, termina en %s."
+
+#: includes/class-beyond-tracking-admin.php:717
+msgid "Delete"
+msgstr "Borrar"
+
+#: includes/class-beyond-tracking-admin.php:728
+msgid "Test connection"
+msgstr "Probar conexión"
+
+#: includes/class-beyond-tracking-diagnostics.php:124
+msgid "GA4 is not set up"
+msgstr "GA4 no está configurado"
+
+#: includes/class-beyond-tracking-diagnostics.php:124
+msgid "Without the Measurement ID nothing is tracked: add it in General."
+msgstr "Sin el ID de medición no se mide nada: agrégalo en General."
+
+#: includes/class-beyond-tracking-diagnostics.php:126
+msgid "The GA4 ID does not look right"
+msgstr "El ID de GA4 no parece correcto"
+
+#: includes/class-beyond-tracking-diagnostics.php:126
+msgid "It starts with G- followed by letters and numbers, e.g. G-AB12CD34EF."
+msgstr "Empieza con G- seguido de letras y números, por ejemplo G-AB12CD34EF."
+
+#: includes/class-beyond-tracking-diagnostics.php:128
+msgid "GA4 connected"
+msgstr "GA4 conectado"
+
+#: includes/class-beyond-tracking-diagnostics.php:134
+msgid "The Google Ads ID does not look right"
+msgstr "El ID de Google Ads no parece correcto"
+
+#: includes/class-beyond-tracking-diagnostics.php:134
+msgid "It starts with AW- followed by numbers, e.g. AW-123456789."
+msgstr "Empieza con AW- seguido de números, por ejemplo AW-123456789."
+
+#. translators: %s: Google Ads account ID (AW-...).
+#: includes/class-beyond-tracking-diagnostics.php:150
+msgid "A conversion points to another Google Ads account"
+msgstr "Una conversión apunta a otra cuenta de Google Ads"
+
+#: includes/class-beyond-tracking-diagnostics.php:150
+#, php-format
+msgid "Every send_to should start with %s/. Check: "
+msgstr "Cada send_to debería empezar con %s/. Revisa: "
+
+#: includes/class-beyond-tracking-diagnostics.php:152
+msgid "Google Ads has no conversions"
+msgstr "Google Ads no tiene conversiones"
+
+#: includes/class-beyond-tracking-diagnostics.php:152
+msgid "The account is connected, but no event has a send_to. Add the conversion labels in Conversions."
+msgstr "La cuenta está conectada, pero ningún evento tiene send_to. Agrega las etiquetas de conversión en Conversiones."
+
+#. translators: %d: number of conversions with a Google Ads label.
+#: includes/class-beyond-tracking-diagnostics.php:155
+msgid "Google Ads connected"
+msgstr "Google Ads conectado"
+
+#: includes/class-beyond-tracking-diagnostics.php:155
+#, php-format
+msgid "%d conversion with its label."
+msgid_plural "%d conversions with their labels."
+msgstr[0] "%d conversión con su etiqueta."
+msgstr[1] "%d conversiones con sus etiquetas."
+
+#: includes/class-beyond-tracking-diagnostics.php:162
+msgid "The Pixel ID does not look right"
+msgstr "El ID del Pixel no parece correcto"
+
+#: includes/class-beyond-tracking-diagnostics.php:162
+msgid "It is a number of 15 or 16 digits."
+msgstr "Es un número de 15 o 16 dígitos."
+
+#: includes/class-beyond-tracking-diagnostics.php:164
+msgid "Meta Pixel connected"
+msgstr "Pixel de Meta conectado"
+
+#. translators: 1: form plugin name, 2: CSS selector.
+#: includes/class-beyond-tracking-diagnostics.php:172
+#, php-format
+msgid "%1$s is active: the selector %2$s fits it."
+msgstr "%1$s está activo: le sirve el selector %2$s."
+
+#: includes/class-beyond-tracking-diagnostics.php:173
+msgid "Add the CSS selector of the contact form in Conversions."
+msgstr "Agrega el selector CSS del formulario de contacto en Conversiones."
+
+#: includes/class-beyond-tracking-diagnostics.php:174
+msgid "Forms are not tracked"
+msgstr "Los formularios no se miden"
+
+#: includes/class-beyond-tracking-diagnostics.php:176
+msgid "The form event has the default name"
+msgstr "El evento del formulario tiene el nombre por defecto"
+
+#: includes/class-beyond-tracking-diagnostics.php:176
+msgid "It is called form_submit. Rename it if your accounts use another name."
+msgstr "Se llama form_submit. Cámbialo si tus cuentas usan otro nombre."
+
+#: includes/class-beyond-tracking-diagnostics.php:182
+msgid "Another plugin also adds tracking tags"
+msgstr "Otro plugin también agrega etiquetas de medición"
+
+#: includes/class-beyond-tracking-diagnostics.php:182
+msgid "If it loads the same GA4, Ads or Pixel ID, visits and conversions are counted twice. Use the homepage check below to confirm."
+msgstr "Si carga el mismo ID de GA4, Ads o Pixel, las visitas y conversiones se cuentan dos veces. Usa la revisión de la portada de abajo para confirmarlo."
+
+#: includes/class-beyond-tracking-diagnostics.php:187
+msgid "Conversions API is on but incomplete"
+msgstr "La API de conversiones está activa pero incompleta"
+
+#: includes/class-beyond-tracking-diagnostics.php:187
+msgid "It needs the Pixel ID and the access token."
+msgstr "Necesita el ID del Pixel y el token de acceso."
+
+#: includes/class-beyond-tracking-diagnostics.php:189
+msgid "Conversions API is in test mode"
+msgstr "La API de conversiones está en modo de prueba"
+
+#: includes/class-beyond-tracking-diagnostics.php:189
+msgid "Events go to Test events, not to your campaigns. Remove the test code when you finish."
+msgstr "Los eventos van a Probar eventos, no a tus campañas. Borra el código de prueba al terminar."
+
+#: includes/class-beyond-tracking-diagnostics.php:191
+msgid "Conversions API on"
+msgstr "API de conversiones activa"
+
+#: includes/class-beyond-tracking-diagnostics.php:191
+msgid "Pixel events are also sent from the server."
+msgstr "Los eventos del Pixel también se envían desde el servidor."
+
+#: includes/class-beyond-tracking-diagnostics.php:194
+msgid "Enhanced conversions need Google Ads"
+msgstr "Las conversiones mejoradas necesitan Google Ads"
+
+#: includes/class-beyond-tracking-diagnostics.php:194
+msgid "Add the Google Ads ID in General."
+msgstr "Agrega el ID de Google Ads en General."
+
+#: includes/class-beyond-tracking-diagnostics.php:197
+msgid "GA4 Measurement Protocol is on but incomplete"
+msgstr "El Measurement Protocol de GA4 está activo pero incompleto"
+
+#: includes/class-beyond-tracking-diagnostics.php:197
+msgid "It needs the API secret."
+msgstr "Necesita el secreto de la API."
+
+#: includes/class-beyond-tracking-diagnostics.php:199
+msgid "Measurement Protocol has nothing to send"
+msgstr "El Measurement Protocol no tiene nada que enviar"
+
+#: includes/class-beyond-tracking-diagnostics.php:199
+msgid "It only sends WooCommerce purchases, and WooCommerce is not active."
+msgstr "Solo envía compras de WooCommerce, y WooCommerce no está activo."
+
+#: includes/class-beyond-tracking-diagnostics.php:205
+msgid "Consent is on, but no known cookie banner is active"
+msgstr "El consentimiento está activo, pero no hay un banner de cookies conocido"
+
+#: includes/class-beyond-tracking-diagnostics.php:205
+msgid "Until someone accepts cookies, GA4 and the Pixel work without cookies and the Pixel sends nothing. Install a banner (Complianz, CookieYes, Cookiebot) or call beyondTrackingConsent() from yours."
+msgstr "Hasta que alguien acepte las cookies, GA4 y el Pixel funcionan sin cookies y el Pixel no envía nada. Instala un banner (Complianz, CookieYes, Cookiebot) o llama a beyondTrackingConsent() desde el tuyo."
+
+#. translators: %s: cookie banner plugin name.
+#: includes/class-beyond-tracking-diagnostics.php:208
+msgid "Cookie consent connected"
+msgstr "Consentimiento de cookies conectado"
+
+#: includes/class-beyond-tracking-diagnostics.php:208
+#, php-format
+msgid "Reads the choice made in %s."
+msgstr "Lee la elección hecha en %s."
+
+#. translators: %d: number of failed server-side events.
+#: includes/class-beyond-tracking-diagnostics.php:215
+msgid "Server-side events with errors"
+msgstr "Eventos por servidor con errores"
+
+#: includes/class-beyond-tracking-diagnostics.php:215
+#, php-format
+msgid "%d error in the last 24 hours. See the log below."
+msgid_plural "%d errors in the last 24 hours. See the log below."
+msgstr[0] "%d error en las últimas 24 horas. Mira el registro abajo."
+msgstr[1] "%d errores en las últimas 24 horas. Mira el registro abajo."
+
+#: includes/class-beyond-tracking-diagnostics.php:220
+msgid "Debug mode is on"
+msgstr "El modo depuración está activo"
+
+#: includes/class-beyond-tracking-diagnostics.php:220
+msgid "It only affects administrators, but GA4 shows their visits in DebugView. Turn it off when you finish."
+msgstr "Solo afecta a los administradores, pero GA4 muestra sus visitas en DebugView. Desactívalo al terminar."
+
+#. translators: %d: HTTP status code.
+#: includes/class-beyond-tracking-diagnostics.php:277
+#, php-format
+msgid "The homepage answered with HTTP %d."
+msgstr "La portada respondió con HTTP %d."
+
+#. translators: %d: how many times the tag appears.
+#: includes/class-beyond-tracking-diagnostics.php:307
+#, php-format
+msgid "Configured %d times: it counts twice."
+msgstr "Configurado %d veces: cuenta doble."
+
+#: includes/class-beyond-tracking-diagnostics.php:308
+#: includes/class-beyond-tracking-diagnostics.php:319
+msgid "Once, by this plugin."
+msgstr "Una vez, por este plugin."
+
+#: includes/class-beyond-tracking-diagnostics.php:308
+#: includes/class-beyond-tracking-diagnostics.php:319
+msgid "Added by another plugin or the theme. Not set up here."
+msgstr "Lo agrega otro plugin o el tema. No está configurado aquí."
+
+#. translators: %d: how many times the Pixel is started.
+#: includes/class-beyond-tracking-diagnostics.php:318
+#, php-format
+msgid "Started %d times: it counts twice."
+msgstr "Iniciado %d veces: cuenta doble."
+
+#. translators: %d: how many times the script is loaded.
+#: includes/class-beyond-tracking-diagnostics.php:327
+#, php-format
+msgid "The Google tag script is loaded %d times."
+msgstr "El script de la etiqueta de Google se carga %d veces."
+
+#: includes/class-beyond-tracking-diagnostics.php:334
+msgid "Google Tag Manager is also on the page. Check that it does not fire the same GA4, Ads or Pixel tags."
+msgstr "Google Tag Manager también está en la página. Revisa que no dispare las mismas etiquetas de GA4, Ads o Pixel."
+
+#: includes/class-beyond-tracking-diagnostics.php:343
+msgid "Not found on the homepage. A cache may be serving an old copy: clear it and check again."
+msgstr "No aparece en la portada. Puede que una caché esté sirviendo una copia antigua: límpiala y revisa de nuevo."
+
+#: includes/class-beyond-tracking-diagnostics.php:348
+msgid "Homepage"
+msgstr "Portada"
+
+#: includes/class-beyond-tracking-diagnostics.php:348
+msgid "No tags found on the homepage."
+msgstr "No se encontraron etiquetas en la portada."
+
+#: includes/class-beyond-tracking-diagnostics.php:354
+msgid "There are tags counted twice or missing."
+msgstr "Hay etiquetas que cuentan doble o que faltan."
+
+#: includes/class-beyond-tracking-diagnostics.php:354
+msgid "Every tag appears once."
+msgstr "Cada etiqueta aparece una vez."
+
+#: includes/class-beyond-tracking-server.php:510
+msgid "Add the Pixel ID and the access token first."
+msgstr "Agrega primero el ID del Pixel y el token de acceso."
+
+#. translators: %s: name of the Meta Pixel (dataset).
+#: includes/class-beyond-tracking-server.php:533
+#, php-format
+msgid "Connected to the Pixel \"%s\"."
+msgstr "Conectado al Pixel \"%s\"."
+
+#: includes/class-beyond-tracking-server.php:549
+msgid "A test PageView was sent: look for it in Events Manager → Test events."
+msgstr "Se envió un PageView de prueba: búscalo en Administrador de eventos → Probar eventos."
+
+#: includes/class-beyond-tracking-server.php:550
+msgid "The test event could not be sent: see the log."
+msgstr "No se pudo enviar el evento de prueba: mira el registro."
+
+#: includes/class-beyond-tracking-server.php:565
+msgid "Add the GA4 Measurement ID and the API secret first."
+msgstr "Agrega primero el ID de medición de GA4 y el secreto de la API."
+
+#: includes/class-beyond-tracking-server.php:605
+msgid "Google accepts the format. It does not confirm the API secret: check that purchases reach GA4 → Realtime."
+msgstr "Google acepta el formato. No confirma el secreto de la API: revisa que las compras lleguen a GA4 → Tiempo real."
+
+#: includes/class-beyond-tracking-source.php:74
+msgid "Source"
+msgstr "Fuente"
+
+#: includes/class-beyond-tracking-source.php:75
+msgid "Medium"
+msgstr "Medio"
+
+#: includes/class-beyond-tracking-source.php:76
+msgid "Campaign"
+msgstr "Campaña"
+
+#: includes/class-beyond-tracking-source.php:77
+msgid "Keyword"
+msgstr "Palabra clave"
+
+#: includes/class-beyond-tracking-source.php:78
+msgid "Ad"
+msgstr "Anuncio"
+
+#: includes/class-beyond-tracking-source.php:79
+msgid "Google Ads click"
+msgstr "Clic en Google Ads"
+
+#: includes/class-beyond-tracking-source.php:80
+msgid "Meta ad click"
+msgstr "Clic en anuncio de Meta"
+
+#: includes/class-beyond-tracking-source.php:81
+msgid "Landing page"
+msgstr "Página de llegada"
+
+#: includes/class-beyond-tracking-source.php:82
+msgid "First visit"
+msgstr "Primera visita"
+
+#: includes/class-beyond-tracking-source.php:87
+msgid "yes"
+msgstr "sí"

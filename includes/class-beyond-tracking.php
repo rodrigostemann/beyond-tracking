@@ -36,6 +36,8 @@ final class Beyond_Tracking {
 		}
 		( new Beyond_Tracking_Frontend( $this->options ) )->register();
 		( new Beyond_Tracking_WooCommerce( $this->options ) )->register();
+		( new Beyond_Tracking_Server( $this->options ) )->register();
+		( new Beyond_Tracking_Source( $this->options ) )->register();
 	}
 
 	public function options() {
@@ -48,6 +50,22 @@ final class Beyond_Tracking {
 	public static function activate() {
 		$options = new Beyond_Tracking_Options();
 		add_option( Beyond_Tracking_Options::OPTION_NAME, $options->all() );
+	}
+
+	/**
+	 * Removes pending GA4 purchase checks. Settings and the log stay, so reactivating restores everything.
+	 */
+	public static function deactivate() {
+		wp_unschedule_hook( Beyond_Tracking_Server::MP_CHECK_HOOK );
+	}
+
+	/**
+	 * On delete: removes the log and pending checks. The settings stay on purpose, so updating
+	 * by deleting the plugin and uploading the new version keeps the configuration.
+	 */
+	public static function uninstall() {
+		wp_unschedule_hook( Beyond_Tracking_Server::MP_CHECK_HOOK );
+		delete_option( Beyond_Tracking_Server::LOG_OPTION );
 	}
 
 	/**

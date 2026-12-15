@@ -1,14 +1,14 @@
 === Beyond Tracking ===
 Contributors: rodrigostemann
-Tags: google analytics, ga4, google ads, meta pixel, woocommerce
+Tags: google analytics, ga4, google ads, meta pixel, conversions api
 Requires at least: 5.8
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 6.0.0
+Stable tag: 7.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-GA4, Google Ads and Meta Pixel with click, form and WooCommerce funnel tracking. No Tag Manager needed.
+GA4, Google Ads and Meta Pixel with click, form and WooCommerce tracking, plus Meta Conversions API and GA4 Measurement Protocol. No Tag Manager needed.
 
 == Description ==
 
@@ -22,6 +22,15 @@ Beyond Tracking installs GA4, an optional Google Ads account and the Meta Pixel,
 
 Every event can also be sent as a Google Ads conversion (send_to).
 
+Optional, each with its own switch:
+
+* Meta Conversions API: the same events from the server, deduplicated with the Pixel through a shared event_id. Purchases are sent when the order is paid.
+* Google Ads enhanced conversions for leads: email and phone from the contact form.
+* GA4 Measurement Protocol: purchases the browser could not send.
+* Cookie consent (Google Consent Mode v2 and the Pixel consent API), reading Complianz, CookieYes, Cookiebot and others. Off by default.
+* Lead source (campaign, click IDs, referrer, landing page) added to form emails.
+* Diagnostics: setup checks, a homepage scan for duplicated tags and a log of server-side events.
+
 Built by Rodrigo Stemann at Beyond Agency.
 
 == Installation ==
@@ -31,6 +40,18 @@ Built by Rodrigo Stemann at Beyond Agency.
 3. Go to Settings → Beyond Tracking and enter your GA4 Measurement ID.
 
 == Changelog ==
+
+= 7.0.0 =
+* New settings screen: tabs, collapsible cards, iPhone-style switches and a frosted violet header with a setup score.
+* Meta Conversions API for WhatsApp, calls, email, forms and purchases, deduplicated with the Pixel (shared event_id). Guarded REST endpoint: same-site only, rate limits per IP and per hour, one use per event ID, allow-listed event names.
+* Google Ads enhanced conversions for leads (email and phone from the form).
+* GA4 Measurement Protocol for purchases the thank-you page did not send.
+* Cookie consent: Google Consent Mode v2 and Meta Pixel consent, reading the most common cookie banners. Off by default.
+* Lead source (campaign, gclid, fbclid, referrer, landing page) appended to the emails of any form plugin that uses wp_mail.
+* Diagnostics tab: ID formats, Google Ads labels from another account, form selector suggestion, plugins that load the same tags, homepage scan, connection tests and a log of the last 50 server-side events.
+* Access tokens and API secrets are never printed back in the settings page.
+* Only known settings are saved.
+* The event script no longer needs jQuery, and WP Rocket's "Delay JavaScript execution" leaves the Google tag and the event script alone, so the first click is never lost.
 
 = 6.0.0 =
 * Rewritten with classes (options, admin, front-end, WooCommerce). Settings are stored exactly as before, so updating keeps the configuration.

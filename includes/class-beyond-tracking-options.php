@@ -17,8 +17,11 @@ class Beyond_Tracking_Options {
 	const OPTION_NAME  = 'ctm_options';
 	const OPTION_GROUP = 'ctm_options_group';
 
-	/** Checkbox settings: stored as '1' or '0'. */
-	const CHECKBOXES = array( 'debug', 'ecommerce' );
+	/** Switches: stored as '1' or '0'. */
+	const CHECKBOXES = array( 'debug', 'ecommerce', 'capi', 'enhanced', 'ga4_mp', 'consent', 'lead_source' );
+
+	/** Secrets: never printed back in the settings page. An empty field keeps the saved value. */
+	const SECRETS = array( 'capi_token', 'ga4_api_secret' );
 
 	/**
 	 * Default values. Event names are editable in the settings page.
@@ -47,6 +50,17 @@ class Beyond_Tracking_Options {
 			'purchase_send_to'   => '',
 			'ecommerce'          => '1',
 			'debug'              => '0',
+			// Server-side APIs.
+			'capi'               => '0',
+			'capi_token'         => '',
+			'capi_test_code'     => '',
+			'enhanced'           => '0',
+			'phone_country'      => '56',
+			'ga4_mp'             => '0',
+			'ga4_api_secret'     => '',
+			// Privacy and lead source.
+			'consent'            => '0',
+			'lead_source'        => '0',
 		);
 	}
 
@@ -68,40 +82,85 @@ class Beyond_Tracking_Options {
 		return isset( $all[ $key ] ) ? trim( (string) $all[ $key ] ) : '';
 	}
 
+	public function is_on( $key ) {
+		return '1' === $this->get( $key );
+	}
+
 	/**
 	 * Debug output (console logs and GA4 debug_mode) is only enabled for administrators,
 	 * never for regular visitors.
 	 */
 	public function is_debug() {
-		return '1' === $this->get( 'debug' ) && current_user_can( 'manage_options' );
+		return $this->is_on( 'debug' ) && current_user_can( 'manage_options' );
 	}
 
 	public function is_ecommerce_enabled() {
-		return class_exists( 'WooCommerce' ) && '1' === $this->get( 'ecommerce' ) && '' !== $this->get( 'ga4_id' );
+		return class_exists( 'WooCommerce' ) && $this->is_on( 'ecommerce' ) && '' !== $this->get( 'ga4_id' );
+	}
+
+	/** Meta Conversions API: switch on, Pixel ID and access token present. */
+	public function is_capi_ready() {
+		return $this->is_on( 'capi' ) && '' !== $this->get( 'fb_pixel_id' ) && '' !== $this->get( 'capi_token' );
+	}
+
+	/** Google Ads enhanced conversions: switch on and an Ads account. */
+	public function is_enhanced_ready() {
+		return $this->is_on( 'enhanced' ) && '' !== $this->get( 'ads_id' ) && '' !== $this->get( 'ga4_id' );
+	}
+
+	/** GA4 Measurement Protocol: switch on, Measurement ID and API secret present. */
+	public function is_mp_ready() {
+		return $this->is_on( 'ga4_mp' ) && '' !== $this->get( 'ga4_id' ) && '' !== $this->get( 'ga4_api_secret' );
 	}
 
 	/**
 	 * Sanitize callback for register_setting().
+	 *
+	 * Starts from the saved settings, so a key that is not in the form (the WooCommerce tab when
+	 * WooCommerce is off) keeps its value. WordPress may run this callback twice on the first
+	 * save; switches are only read from a real form post (marked with "_form").
 	 *
 	 * @param mixed $input Raw form input.
 	 * @return array<string,string>
 	 */
 	public function sanitize( $input ) {
 		$input = is_array( $input ) ? $input : array();
-		$clean = array();
+		$saved = get_option( self::OPTION_NAME, array() );
+		$saved = is_array( $saved ) ? $saved : array();
+		$clean = wp_parse_args( $saved, $this->defaults() );
 
+		$known = $this->defaults();
 		foreach ( $input as $key => $value ) {
-			if ( is_scalar( $value ) ) {
-				$clean[ sanitize_key( $key ) ] = sanitize_text_field( (string) $value );
+			$key = sanitize_key( $key );
+			// Only known settings: anything else posted to the form is dropped.
+			if ( ! array_key_exists( $key, $known ) || in_array( $key, self::SECRETS, true ) || ! is_scalar( $value ) ) {
+				continue;
+			}
+			$clean[ $key ] = sanitize_text_field( (string) $value );
+		}
+
+		if ( isset( $input['_form'] ) ) {
+			foreach ( self::CHECKBOXES as $key ) {
+				if ( 'ecommerce' === $key && ! class_exists( 'WooCommerce' ) ) {
+					continue; // Not rendered without WooCommerce: its absence must not switch it off.
+				}
+				$clean[ $key ] = ! empty( $input[ $key ] ) ? '1' : '0';
 			}
 		}
 
-		$clean['debug'] = isset( $input['debug'] ) ? '1' : '0';
-
-		// Without WooCommerce the checkbox is not rendered, so its absence must not switch it off.
-		if ( class_exists( 'WooCommerce' ) ) {
-			$clean['ecommerce'] = isset( $input['ecommerce'] ) ? '1' : '0';
+		foreach ( self::SECRETS as $key ) {
+			$typed = isset( $input[ $key ] ) ? preg_replace( '/\s+/', '', (string) $input[ $key ] ) : '';
+			if ( ! empty( $input[ '_clear_' . $key ] ) ) {
+				$clean[ $key ] = '';
+			} elseif ( '' !== $typed ) {
+				$clean[ $key ] = sanitize_text_field( $typed );
+			}
 		}
+
+		$clean['fb_pixel_id']   = preg_replace( '/\D+/', '', (string) $clean['fb_pixel_id'] );
+		$clean['ga4_id']        = strtoupper( trim( (string) $clean['ga4_id'] ) );
+		$clean['ads_id']        = strtoupper( trim( (string) $clean['ads_id'] ) );
+		$clean['phone_country'] = preg_replace( '/\D+/', '', (string) $clean['phone_country'] );
 
 		return $clean;
 	}
