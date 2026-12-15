@@ -164,6 +164,12 @@ class Beyond_Tracking_Diagnostics {
 			$checks[] = $this->check( 'ok', __( 'Meta Pixel connected', 'beyond-tracking' ), $pixel, 'general' );
 		}
 
+		// ChatGPT Ads pixel.
+		$oai = $o->get( 'oai_pixel_id' );
+		if ( '' !== $oai ) {
+			$checks[] = $this->check( 'ok', __( 'ChatGPT Ads pixel connected', 'beyond-tracking' ), $oai, 'general' );
+		}
+
 		// Form selector.
 		list( $form_plugin, $form_selector ) = self::form_suggestion();
 		if ( '' === $o->get( 'form_selector' ) ) {
@@ -189,6 +195,11 @@ class Beyond_Tracking_Diagnostics {
 			$checks[] = $this->check( 'warn', __( 'Conversions API is in test mode', 'beyond-tracking' ), __( 'Events go to Test events, not to your campaigns. Remove the test code when you finish.', 'beyond-tracking' ), 'apis' );
 		} elseif ( $o->is_capi_ready() ) {
 			$checks[] = $this->check( 'ok', __( 'Conversions API on', 'beyond-tracking' ), __( 'Pixel events are also sent from the server.', 'beyond-tracking' ), 'apis' );
+		}
+		if ( $o->is_on( 'oai_capi' ) && ! $o->is_oai_capi_ready() ) {
+			$checks[] = $this->check( 'bad', __( 'ChatGPT Ads Conversions API is on but incomplete', 'beyond-tracking' ), __( 'It needs the ChatGPT Ads Pixel ID and the Conversions API key.', 'beyond-tracking' ), 'apis' );
+		} elseif ( $o->is_oai_capi_ready() && ! class_exists( 'WooCommerce' ) ) {
+			$checks[] = $this->check( 'idle', __( 'ChatGPT Ads Conversions API has nothing to send', 'beyond-tracking' ), __( 'It only sends WooCommerce purchases, and WooCommerce is not active.', 'beyond-tracking' ), 'apis' );
 		}
 		if ( $o->is_on( 'enhanced' ) && ! $o->is_enhanced_ready() ) {
 			$checks[] = $this->check( 'bad', __( 'Enhanced conversions need Google Ads', 'beyond-tracking' ), __( 'Add the Google Ads ID in General.', 'beyond-tracking' ), 'apis' );
@@ -291,10 +302,15 @@ class Beyond_Tracking_Diagnostics {
 		preg_match_all( '/fbq\(\s*[\'"]init[\'"]\s*,\s*[\'"](\d+)[\'"]/', $html, $inits );
 		$pixels = array_count_values( $inits[1] );
 
+		// ChatGPT Ads pixel inits.
+		preg_match_all( '/oaiq\(\s*[\'"]init[\'"]\s*,\s*\{[^}]*[\'"]?pixelId[\'"]?\s*:\s*[\'"]([A-Za-z0-9_-]+)[\'"]/', $html, $oai_inits );
+		$oai_pixels = array_count_values( $oai_inits[1] );
+
 		$own = array(
 			'ga4'   => $this->options->get( 'ga4_id' ),
 			'ads'   => $this->options->get( 'ads_id' ),
 			'pixel' => $this->options->get( 'fb_pixel_id' ),
+			'oai'   => $this->options->get( 'oai_pixel_id' ),
 		);
 
 		foreach ( $counts as $id => $n ) {
@@ -319,6 +335,17 @@ class Beyond_Tracking_Diagnostics {
 					: ( $mine ? __( 'Once, by this plugin.', 'beyond-tracking' ) : __( 'Added by another plugin or the theme. Not set up here.', 'beyond-tracking' ) ),
 			);
 		}
+		foreach ( $oai_pixels as $id => $n ) {
+			$mine   = (string) $id === $own['oai'];
+			$rows[] = array(
+				'status' => $n > 1 ? 'bad' : ( $mine ? 'ok' : 'warn' ),
+				'label'  => 'ChatGPT Ads ' . $id,
+				'text'   => $n > 1
+					/* translators: %d: how many times the Pixel is started. */
+					? sprintf( __( 'Started %d times: it counts twice.', 'beyond-tracking' ), $n )
+					: ( $mine ? __( 'Once, by this plugin.', 'beyond-tracking' ) : __( 'Added by another plugin or the theme. Not set up here.', 'beyond-tracking' ) ),
+			);
+		}
 		if ( $gtag_js > 1 ) {
 			$rows[] = array(
 				'status' => 'warn',
@@ -334,7 +361,7 @@ class Beyond_Tracking_Diagnostics {
 				'text'   => __( 'Google Tag Manager is also on the page. Check that it does not fire the same GA4, Ads or Pixel tags.', 'beyond-tracking' ),
 			);
 		}
-		foreach ( array( 'ga4' => 'GA4', 'pixel' => 'Pixel' ) as $key => $name ) {
+		foreach ( array( 'ga4' => 'GA4', 'pixel' => 'Pixel', 'oai' => 'ChatGPT Ads' ) as $key => $name ) {
 			$id = $own[ $key ];
 			if ( '' !== $id && false === strpos( $html, $id ) ) {
 				$rows[] = array(

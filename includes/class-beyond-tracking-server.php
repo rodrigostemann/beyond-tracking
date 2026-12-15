@@ -1,13 +1,15 @@
 <?php
 /**
- * Server-side events: Meta Conversions API and the GA4 Measurement Protocol.
+ * Server-side events: Meta Conversions API, OpenAI Conversions API (ChatGPT Ads) and the GA4
+ * Measurement Protocol.
  *
  * Browser events (WhatsApp, phone, email, forms) reach the server through a small REST
  * endpoint and are forwarded to Meta with the same event_id the Pixel used, so Meta counts
  * each one once. WooCommerce purchases are sent from the order itself when it is paid, which
- * also covers customers who never return to the thank-you page.
+ * also covers customers who never return to the thank-you page. ChatGPT Ads gets the paid
+ * purchase the same way, with the ID its pixel used on the thank-you page.
  *
- * Every request to Meta or Google is written to a short log (last 50) shown in the
+ * Every request to Meta, OpenAI or Google is written to a short log (last 50) shown in the
  * Diagnostics tab. Nothing here ever runs in a loop: one request per event, 5 s timeout,
  * no retries.
  *
@@ -26,6 +28,8 @@ class Beyond_Tracking_Server {
 	const ORDER_CONTEXT  = '_bt_context';
 	const ORDER_CAPI     = '_bt_capi_purchase';
 	const ORDER_MP       = '_bt_mp_purchase';
+	const ORDER_OAI      = '_bt_oai_purchase';
+	const OPENAI_EVENTS  = 'https://bzr.openai.com/v1/events';
 	const MP_CHECK_HOOK  = 'beyond_tracking_mp_check';
 	const MP_DELAY       = 1200; // 20 minutes: time for the thank-you page to send the purchase first.
 	const RATE_LIMIT     = 30;   // Browser events per IP every 10 minutes.
@@ -221,6 +225,9 @@ class Beyond_Tracking_Server {
 			'fbp'     => isset( $_COOKIE['_fbp'] ) ? sanitize_text_field( wp_unslash( $_COOKIE['_fbp'] ) ) : '',
 			'fbc'     => $fbc,
 			'ga'      => isset( $_COOKIE['_ga'] ) ? sanitize_text_field( wp_unslash( $_COOKIE['_ga'] ) ) : '',
+			// ChatGPT Ads: ad click reference and browser reference, both set by the OpenAI pixel.
+			'oppref'  => isset( $_COOKIE['__oppref'] ) ? substr( sanitize_text_field( wp_unslash( $_COOKIE['__oppref'] ) ), 0, 500 ) : '',
+			'obref'   => isset( $_COOKIE['__obref'] ) ? substr( sanitize_text_field( wp_unslash( $_COOKIE['__obref'] ) ), 0, 200 ) : '',
 			'consent' => isset( $_COOKIE['bt_consent'] ) ? sanitize_key( wp_unslash( $_COOKIE['bt_consent'] ) ) : '',
 		);
 		// phpcs:enable
@@ -300,6 +307,12 @@ class Beyond_Tracking_Server {
 			$this->send_meta( array( $this->purchase_event( $order, $context ) ) );
 		}
 
+		if ( $this->options->is_oai_capi_ready() && ! $order->get_meta( self::ORDER_OAI ) && ! $denied ) {
+			$order->update_meta_data( self::ORDER_OAI, time() );
+			$order->save_meta_data();
+			$this->send_openai( array( $this->openai_purchase_event( $order, $context ) ) );
+		}
+
 		if ( $this->options->is_mp_ready() && ! $order->get_meta( self::ORDER_MP ) && ! $denied
 			&& ! wp_next_scheduled( self::MP_CHECK_HOOK, array( (int) $order_id ) ) ) {
 			wp_schedule_single_event( time() + self::MP_DELAY, self::MP_CHECK_HOOK, array( (int) $order_id ) );
@@ -353,7 +366,7 @@ class Beyond_Tracking_Server {
 
 	private function order_context( $order ) {
 		$context = json_decode( (string) $order->get_meta( self::ORDER_CONTEXT ), true );
-		return wp_parse_args( is_array( $context ) ? $context : array(), array( 'ip' => '', 'ua' => '', 'fbp' => '', 'fbc' => '', 'ga' => '', 'consent' => '' ) );
+		return wp_parse_args( is_array( $context ) ? $context : array(), array( 'ip' => '', 'ua' => '', 'fbp' => '', 'fbc' => '', 'ga' => '', 'oppref' => '', 'obref' => '', 'consent' => '' ) );
 	}
 
 	/**
@@ -408,6 +421,85 @@ class Beyond_Tracking_Server {
 		);
 	}
 
+	/**
+	 * Purchase for the OpenAI Conversions API (order_created). Same ID as the pixel on the
+	 * thank-you page, so OpenAI counts it once. Email, phone, names and customer ID are hashed;
+	 * city, region, postcode and country go as plain text, as OpenAI asks.
+	 */
+	private function openai_purchase_event( $order, array $context ) {
+		$user = array();
+		if ( '' !== $context['obref'] ) {
+			$user['obref'] = $context['obref'];
+		}
+		$email = strtolower( trim( $order->get_billing_email() ) );
+		if ( '' !== $email ) {
+			$user['emails_sha256'] = array( self::hash( $email ) );
+		}
+		$phone = ltrim( self::normalize_phone( $order->get_billing_phone(), $this->options->get( 'phone_country' ) ), '0' );
+		if ( '' !== $phone ) {
+			$user['phone_numbers_sha256'] = array( self::hash( $phone ) );
+		}
+		if ( $order->get_customer_id() ) {
+			$user['external_ids_sha256'] = array( self::hash( (string) $order->get_customer_id() ) );
+		}
+		// Names: lowercase, no spaces or ASCII punctuation, accents kept (José -> josé).
+		foreach ( array( 'first_names_sha256' => $order->get_billing_first_name(), 'last_names_sha256' => $order->get_billing_last_name() ) as $key => $name ) {
+			$name = preg_replace( '/[\s\x21-\x2F\x3A-\x40\x5B-\x60\x7B-\x7E]+/u', '', self::lower( $name ) );
+			if ( '' !== (string) $name ) {
+				$user[ $key ] = array( self::hash( $name ) );
+			}
+		}
+		$country = strtoupper( (string) $order->get_billing_country() );
+		$state   = (string) $order->get_billing_state();
+		if ( '' !== $state && '' !== $country && function_exists( 'WC' ) && WC()->countries ) {
+			$states = WC()->countries->get_states( $country );
+			$state  = is_array( $states ) && isset( $states[ $state ] ) ? html_entity_decode( $states[ $state ] ) : $state;
+		}
+		$plain = array(
+			'cities'       => trim( (string) $order->get_billing_city() ),
+			'regions'      => trim( $state ),
+			'postal_codes' => trim( (string) $order->get_billing_postcode() ),
+			'countries'    => $country,
+		);
+		foreach ( $plain as $key => $value ) {
+			if ( '' !== $value ) {
+				$user[ $key ] = array( substr( $value, 0, 128 ) );
+			}
+		}
+		if ( '' !== $context['ip'] ) {
+			$user['ip_address'] = $context['ip'];
+		}
+		if ( '' !== $context['ua'] ) {
+			$user['user_agent'] = $context['ua'];
+		}
+
+		$items = array();
+		foreach ( $order->get_items() as $item ) {
+			$items[] = array(
+				'item_id'   => (string) ( $item->get_variation_id() ? $item->get_variation_id() : $item->get_product_id() ),
+				'item_name' => $item->get_name(),
+				'quantity'  => (int) $item->get_quantity(),
+				'price'     => (float) wc_format_decimal( $order->get_item_total( $item, true, false ) ),
+			);
+		}
+		$paid  = $order->get_date_paid() ? $order->get_date_paid()->getTimestamp() : time();
+		$event = array(
+			'id'            => 'wc_order_' . $order->get_id(),
+			'type'          => 'order_created',
+			'timestamp_ms'  => min( $paid, time() ) * 1000,
+			'source_url'    => $order->get_checkout_order_received_url(),
+			'action_source' => 'web',
+			'data'          => Beyond_Tracking_OpenAI::contents_data( $items, (float) $order->get_total(), $order->get_currency() ),
+		);
+		if ( '' !== $context['oppref'] ) {
+			$event['oppref'] = $context['oppref'];
+		}
+		if ( $user ) {
+			$event['user'] = $user;
+		}
+		return $event;
+	}
+
 	/* ------------------------------------------------------------------
 	 * Senders
 	 * ------------------------------------------------------------------ */
@@ -460,6 +552,51 @@ class Beyond_Tracking_Server {
 		}
 		$error = isset( $json['error']['message'] ) ? (string) $json['error']['message'] : 'HTTP ' . $code;
 		return array( false, $error );
+	}
+
+	/**
+	 * Sends events to the OpenAI Conversions API. One request, no retries.
+	 *
+	 * @param array $events        Events in the OpenAI format.
+	 * @param bool  $validate_only Only validate (nothing is saved).
+	 * @param bool  $log           Write the result to the log.
+	 * @return array{0:bool,1:string}
+	 */
+	public function send_openai( array $events, $validate_only = false, $log = true ) {
+		$response = wp_remote_post(
+			add_query_arg( 'pid', rawurlencode( $this->options->get( 'oai_pixel_id' ) ), self::OPENAI_EVENTS ),
+			array(
+				'timeout' => 5,
+				'headers' => array(
+					'Authorization' => 'Bearer ' . $this->options->get( 'oai_capi_key' ),
+					'Content-Type'  => 'application/json',
+				),
+				'body'    => wp_json_encode(
+					array(
+						'validate_only' => (bool) $validate_only,
+						'events'        => array_values( $events ),
+					)
+				),
+			)
+		);
+		if ( is_wp_error( $response ) ) {
+			$result = array( false, $response->get_error_message() );
+		} else {
+			$code = (int) wp_remote_retrieve_response_code( $response );
+			$json = json_decode( (string) wp_remote_retrieve_body( $response ), true );
+			if ( $code >= 200 && $code < 300 ) {
+				$result = array( true, 'HTTP ' . $code . ( $validate_only ? ' · validate_only' : '' ) );
+			} else {
+				$error  = isset( $json['error']['message'] ) ? (string) $json['error']['message'] : ( isset( $json['message'] ) && is_string( $json['message'] ) ? $json['message'] : '' );
+				$result = array( false, 'HTTP ' . $code . ( '' !== $error ? ': ' . $error : '' ) );
+			}
+		}
+		if ( $log ) {
+			foreach ( $events as $event ) {
+				self::log( 'openai', $validate_only ? 'test' : $event['type'], $result[0], $result[1] );
+			}
+		}
+		return $result;
 	}
 
 	/**
@@ -605,6 +742,40 @@ class Beyond_Tracking_Server {
 		$message = __( 'Google accepts the format. It does not confirm the API secret: check that purchases reach GA4 → Realtime.', 'beyond-tracking' );
 		self::log( 'ga4', 'test', true, 'debug/mp/collect OK' );
 		return array( 'ok' => true, 'message' => $message );
+	}
+
+	/**
+	 * Checks the OpenAI Pixel ID and Conversions API key with a validation-only purchase:
+	 * OpenAI checks it but saves nothing, so no conversion is counted.
+	 *
+	 * @return array{ok:bool,message:string}
+	 */
+	public function test_openai() {
+		if ( ! $this->options->is_oai_ready() || '' === $this->options->get( 'oai_capi_key' ) ) {
+			return array( 'ok' => false, 'message' => __( 'Add the ChatGPT Ads Pixel ID and the Conversions API key first.', 'beyond-tracking' ) );
+		}
+		$currency = function_exists( 'get_woocommerce_currency' ) ? get_woocommerce_currency() : 'USD';
+		list( $ok, $message ) = $this->send_openai(
+			array(
+				array(
+					'id'            => 'bt_test_' . wp_generate_password( 10, false ),
+					'type'          => 'order_created',
+					'timestamp_ms'  => time() * 1000,
+					'source_url'    => home_url( '/' ),
+					'action_source' => 'web',
+					'data'          => array(
+						'type'     => 'contents',
+						'amount'   => Beyond_Tracking_OpenAI::minor( 10, $currency ),
+						'currency' => $currency,
+					),
+				),
+			),
+			true
+		);
+		return array(
+			'ok'      => $ok,
+			'message' => $ok ? __( 'OpenAI accepts the Pixel ID and the key. It was a validation only: no conversion was recorded.', 'beyond-tracking' ) : $message,
+		);
 	}
 
 	/* ------------------------------------------------------------------

@@ -1,13 +1,5 @@
 msgid ""
-msgstr ""
-"Project-Id-Version: Beyond Tracking 7.0.0\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 11:36-0300\n"
-"Language: es_ES\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+msgstr "Project-Id-Version: Beyond Tracking 7.0.0\nReport-Msgid-Bugs-To: \nPOT-Creation-Date: 2026-12-15 11:36-0300\nLanguage: es_ES\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: includes/class-beyond-tracking-admin.php:55
 msgid "Settings"
@@ -193,8 +185,8 @@ msgid "Only for logged-in administrators: every event is printed in the browser 
 msgstr "Solo para administradores conectados: cada evento se muestra en la consola del navegador y sus visitas aparecen en DebugView de GA4. Los visitantes nunca lo ven."
 
 #: includes/class-beyond-tracking-admin.php:263
-msgid "Each interaction goes to GA4 with its event name and, with a label, counts as a Google Ads conversion. The Meta Pixel gets the matching standard event."
-msgstr "Cada interacción llega a GA4 con su nombre de evento y, con una etiqueta, cuenta como conversión de Google Ads. El Pixel de Meta recibe el evento estándar que corresponde."
+msgid "Each interaction goes to GA4 with its event name and, with a label, counts as a Google Ads conversion. The Meta Pixel and the ChatGPT Ads pixel get the matching event."
+msgstr "Cada interacción llega a GA4 con su nombre de evento y, con una etiqueta, cuenta como conversión de Google Ads. El Pixel de Meta y el píxel de ChatGPT Ads reciben el evento que corresponde."
 
 #: includes/class-beyond-tracking-admin.php:266
 msgid "WhatsApp"
@@ -318,8 +310,8 @@ msgid "Sales funnel"
 msgstr "Embudo de venta"
 
 #: includes/class-beyond-tracking-admin.php:330
-msgid "Product view, add to cart and checkout: view_item, add_to_cart and begin_checkout in GA4; ViewContent, AddToCart and InitiateCheckout in the Pixel."
-msgstr "Vista de producto, agregar al carro y pago: view_item, add_to_cart y begin_checkout en GA4; ViewContent, AddToCart e InitiateCheckout en el Pixel."
+msgid "Product view, add to cart and checkout: view_item, add_to_cart and begin_checkout in GA4; ViewContent, AddToCart and InitiateCheckout in the Pixel; contents_viewed, items_added and checkout_started in the ChatGPT Ads pixel."
+msgstr "Vista de producto, agregar al carro y pago: view_item, add_to_cart y begin_checkout en GA4; ViewContent, AddToCart e InitiateCheckout en el Pixel; contents_viewed, items_added y checkout_started en el píxel de ChatGPT Ads."
 
 #: includes/class-beyond-tracking-admin.php:343
 msgid "Server-side connections. They recover the conversions that browsers block (Safari, ad blockers) and give the ad platforms better data. Each one works on its own."
@@ -433,8 +425,8 @@ msgid "Wait for cookie consent"
 msgstr "Esperar el consentimiento de cookies"
 
 #: includes/class-beyond-tracking-admin.php:425
-msgid "GA4, Google Ads and the Pixel start without cookies (Google Consent Mode v2) and switch on when the visitor accepts in the cookie banner. Google models the conversions of those who decline. Works with Complianz, CookieYes, Cookiebot and GDPR Cookie Compliance."
-msgstr "GA4, Google Ads y el Pixel parten sin cookies (Consent Mode v2 de Google) y se activan cuando el visitante acepta en el banner de cookies. Google estima las conversiones de quienes rechazan. Funciona con Complianz, CookieYes, Cookiebot y GDPR Cookie Compliance."
+msgid "GA4, Google Ads, the Pixel and the ChatGPT Ads pixel start without cookies (Google Consent Mode v2) and switch on when the visitor accepts in the cookie banner. Google models the conversions of those who decline. Works with Complianz, CookieYes, Cookiebot and GDPR Cookie Compliance."
+msgstr "GA4, Google Ads, el Pixel y el píxel de ChatGPT Ads parten sin cookies (Consent Mode v2 de Google) y se activan cuando el visitante acepta en el banner de cookies. Google estima las conversiones de quienes rechazan. Funciona con Complianz, CookieYes, Cookiebot y GDPR Cookie Compliance."
 
 #: includes/class-beyond-tracking-admin.php:432
 msgid "Lead source in form emails"
@@ -881,3 +873,45 @@ msgstr "¿Necesitas un desarrollo a medida en WordPress?"
 
 msgid "Let's talk"
 msgstr "Conversemos"
+
+msgid "ChatGPT Ads Pixel ID (OpenAI)"
+msgstr "ID del píxel de ChatGPT Ads (OpenAI)"
+
+msgid "ads.openai.com → Conversions → Data sources → your web Pixel. Leads, store steps and purchases are sent to it."
+msgstr "ads.openai.com → Conversions → Data sources → tu píxel web. Recibe los leads, los pasos de la tienda y las compras."
+
+msgid "ChatGPT Ads Conversions API (OpenAI)"
+msgstr "API de conversiones de ChatGPT Ads (OpenAI)"
+
+msgid "Sends WooCommerce purchases (order_created) from the server too, when the order is paid. OpenAI keeps one of each pair with the pixel, so nothing counts twice."
+msgstr "Envía también desde el servidor las compras de WooCommerce (order_created), cuando el pedido se paga. OpenAI se queda con una de cada par junto al píxel, así que nada se cuenta dos veces."
+
+msgid "Conversions API key"
+msgstr "Clave de la API de conversiones"
+
+msgid "ads.openai.com → Conversions → Data sources → your web Pixel → Conversions API key. It is not the Ads API key."
+msgstr "ads.openai.com → Conversions → Data sources → tu píxel web → clave de la API de conversiones. No es la clave de la API de Ads."
+
+msgid "Sends the ad click reference (oppref) and the browser reference (obref) the pixel stored, plus email, phone and name hashed (SHA-256)."
+msgstr "Envía la referencia del clic en el anuncio (oppref) y la del navegador (obref) que guardó el píxel, más el correo, el teléfono y el nombre cifrados (SHA-256)."
+
+msgid "Only WooCommerce purchases. Requires the ChatGPT Ads Pixel ID in General."
+msgstr "Solo compras de WooCommerce. Necesita el ID del píxel de ChatGPT Ads en General."
+
+msgid "ChatGPT Ads pixel connected"
+msgstr "Píxel de ChatGPT Ads conectado"
+
+msgid "ChatGPT Ads Conversions API is on but incomplete"
+msgstr "La API de conversiones de ChatGPT Ads está encendida pero incompleta"
+
+msgid "It needs the ChatGPT Ads Pixel ID and the Conversions API key."
+msgstr "Necesita el ID del píxel de ChatGPT Ads y la clave de la API de conversiones."
+
+msgid "ChatGPT Ads Conversions API has nothing to send"
+msgstr "La API de conversiones de ChatGPT Ads no tiene nada que enviar"
+
+msgid "Add the ChatGPT Ads Pixel ID and the Conversions API key first."
+msgstr "Primero agrega el ID del píxel de ChatGPT Ads y la clave de la API de conversiones."
+
+msgid "OpenAI accepts the Pixel ID and the key. It was a validation only: no conversion was recorded."
+msgstr "OpenAI acepta el ID del píxel y la clave. Fue solo una validación: no se registró ninguna conversión."

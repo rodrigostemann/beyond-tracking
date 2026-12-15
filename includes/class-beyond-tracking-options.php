@@ -18,10 +18,10 @@ class Beyond_Tracking_Options {
 	const OPTION_GROUP = 'ctm_options_group';
 
 	/** Switches: stored as '1' or '0'. */
-	const CHECKBOXES = array( 'debug', 'ecommerce', 'capi', 'enhanced', 'ga4_mp', 'consent', 'lead_source' );
+	const CHECKBOXES = array( 'debug', 'ecommerce', 'capi', 'enhanced', 'ga4_mp', 'oai_capi', 'consent', 'lead_source' );
 
 	/** Secrets: never printed back in the settings page. An empty field keeps the saved value. */
-	const SECRETS = array( 'capi_token', 'ga4_api_secret' );
+	const SECRETS = array( 'capi_token', 'ga4_api_secret', 'oai_capi_key' );
 
 	/**
 	 * Default values. Event names are editable in the settings page.
@@ -33,6 +33,7 @@ class Beyond_Tracking_Options {
 			'ga4_id'             => '',
 			'ads_id'             => '',
 			'fb_pixel_id'        => '',
+			'oai_pixel_id'       => '',
 			'whatsapp_event'     => 'whatsapp',
 			'call_event'         => 'llamada',
 			'email_event'        => 'mail_to',
@@ -58,6 +59,8 @@ class Beyond_Tracking_Options {
 			'phone_country'      => '56',
 			'ga4_mp'             => '0',
 			'ga4_api_secret'     => '',
+			'oai_capi'           => '0',
+			'oai_capi_key'       => '',
 			// Privacy and lead source.
 			'consent'            => '0',
 			'lead_source'        => '0',
@@ -101,6 +104,16 @@ class Beyond_Tracking_Options {
 	/** Meta Conversions API: switch on, Pixel ID and access token present. */
 	public function is_capi_ready() {
 		return $this->is_on( 'capi' ) && '' !== $this->get( 'fb_pixel_id' ) && '' !== $this->get( 'capi_token' );
+	}
+
+	/** ChatGPT Ads (OpenAI) Measurement Pixel: a Pixel ID. */
+	public function is_oai_ready() {
+		return '' !== $this->get( 'oai_pixel_id' );
+	}
+
+	/** OpenAI Conversions API: switch on, Pixel ID and Conversions API key present. */
+	public function is_oai_capi_ready() {
+		return $this->is_on( 'oai_capi' ) && $this->is_oai_ready() && '' !== $this->get( 'oai_capi_key' );
 	}
 
 	/** Google Ads enhanced conversions: switch on and an Ads account. */
@@ -158,6 +171,7 @@ class Beyond_Tracking_Options {
 		}
 
 		$clean['fb_pixel_id']   = preg_replace( '/\D+/', '', (string) $clean['fb_pixel_id'] );
+		$clean['oai_pixel_id']  = preg_replace( '/[^A-Za-z0-9_-]+/', '', (string) $clean['oai_pixel_id'] );
 		$clean['ga4_id']        = strtoupper( trim( (string) $clean['ga4_id'] ) );
 		$clean['ads_id']        = strtoupper( trim( (string) $clean['ads_id'] ) );
 		$clean['phone_country'] = preg_replace( '/\D+/', '', (string) $clean['phone_country'] );

@@ -5,18 +5,7 @@
 #
 #, fuzzy
 msgid ""
-msgstr ""
-"Project-Id-Version: Beyond Tracking 7.0.0\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 11:36-0300\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+msgstr "Project-Id-Version: Beyond Tracking 7.0.0\nReport-Msgid-Bugs-To: \nPOT-Creation-Date: 2026-12-15 11:36-0300\nPO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\nLast-Translator: FULL NAME <EMAIL@ADDRESS>\nLanguage-Team: LANGUAGE <LL@li.org>\nLanguage: \nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
 #: includes/class-beyond-tracking-admin.php:55
 msgid "Settings"
@@ -182,9 +171,7 @@ msgid "Google Ads ID"
 msgstr ""
 
 #: includes/class-beyond-tracking-admin.php:244
-msgid ""
-"Google Ads → Goals → Conversions → a conversion → Tag setup. The part before "
-"the slash."
+msgid "Google Ads → Goals → Conversions → a conversion → Tag setup. The part before the slash."
 msgstr ""
 
 #: includes/class-beyond-tracking-admin.php:245
@@ -200,15 +187,11 @@ msgid "Debug mode"
 msgstr ""
 
 #: includes/class-beyond-tracking-admin.php:250
-msgid ""
-"Only for logged-in administrators: every event is printed in the browser "
-"console and their visits appear in GA4 DebugView. Visitors never see it."
+msgid "Only for logged-in administrators: every event is printed in the browser console and their visits appear in GA4 DebugView. Visitors never see it."
 msgstr ""
 
 #: includes/class-beyond-tracking-admin.php:263
-msgid ""
-"Each interaction goes to GA4 with its event name and, with a label, counts "
-"as a Google Ads conversion. The Meta Pixel gets the matching standard event."
+msgid "Each interaction goes to GA4 with its event name and, with a label, counts as a Google Ads conversion. The Meta Pixel and the ChatGPT Ads pixel get the matching event."
 msgstr ""
 
 #: includes/class-beyond-tracking-admin.php:266
@@ -216,9 +199,7 @@ msgid "WhatsApp"
 msgstr ""
 
 #: includes/class-beyond-tracking-admin.php:266
-msgid ""
-"Counts only when WhatsApp actually opens: wa.me links, Joinchat opening the "
-"chat or your own selectors."
+msgid "Counts only when WhatsApp actually opens: wa.me links, Joinchat opening the chat or your own selectors."
 msgstr ""
 
 #: includes/class-beyond-tracking-admin.php:268
@@ -226,9 +207,7 @@ msgid "Extra selectors"
 msgstr ""
 
 #: includes/class-beyond-tracking-admin.php:268
-msgid ""
-"Chatbots or buttons that open WhatsApp without a wa.me link. Separate with "
-"commas."
+msgid "Chatbots or buttons that open WhatsApp without a wa.me link. Separate with commas."
 msgstr ""
 
 #: includes/class-beyond-tracking-admin.php:271
@@ -252,9 +231,7 @@ msgid "Contact form"
 msgstr ""
 
 #: includes/class-beyond-tracking-admin.php:279
-msgid ""
-"Counted once the form is sent. With Contact Form 7, only when the message "
-"really went out."
+msgid "Counted once the form is sent. With Contact Form 7, only when the message really went out."
 msgstr ""
 
 #. translators: 1: form plugin name, 2: CSS selector.
@@ -268,9 +245,7 @@ msgid "Form CSS selector"
 msgstr ""
 
 #: includes/class-beyond-tracking-admin.php:286
-msgid ""
-"Which forms count as leads. With Contact Form 7 use a selector that contains "
-"\"wpcf7\"."
+msgid "Which forms count as leads. With Contact Form 7 use a selector that contains \"wpcf7\"."
 msgstr ""
 
 #: includes/class-beyond-tracking-admin.php:289
@@ -278,9 +253,7 @@ msgid "Meta-only forms"
 msgstr ""
 
 #: includes/class-beyond-tracking-admin.php:289
-msgid ""
-"Forms that are not sales leads but feed a Meta campaign, such as job "
-"applications. Never a Google Ads conversion."
+msgid "Forms that are not sales leads but feed a Meta campaign, such as job applications. Never a Google Ads conversion."
 msgstr ""
 
 #: includes/class-beyond-tracking-admin.php:293
@@ -288,8 +261,7 @@ msgid "CSS selector"
 msgstr ""
 
 #: includes/class-beyond-tracking-admin.php:293
-msgid ""
-"Do not repeat a form from the contact form selector: it would count twice."
+msgid "Do not repeat a form from the contact form selector: it would count twice."
 msgstr ""
 
 #: includes/class-beyond-tracking-admin.php:294
@@ -297,9 +269,7 @@ msgid "Pixel event"
 msgstr ""
 
 #: includes/class-beyond-tracking-admin.php:294
-msgid ""
-"Standard events: SubmitApplication, Contact, Lead, CompleteRegistration. "
-"Others go as custom events. Several separated by commas."
+msgid "Standard events: SubmitApplication, Contact, Lead, CompleteRegistration. Others go as custom events. Several separated by commas."
 msgstr ""
 
 #: includes/class-beyond-tracking-admin.php:295
@@ -311,9 +281,7 @@ msgid "Leave empty to send nothing to GA4. Do not mark it as a key event."
 msgstr ""
 
 #: includes/class-beyond-tracking-admin.php:309
-msgid ""
-"WooCommerce: the purchase with its value and products, and the steps before "
-"it."
+msgid "WooCommerce: the purchase with its value and products, and the steps before it."
 msgstr ""
 
 #: includes/class-beyond-tracking-admin.php:312
@@ -321,9 +289,7 @@ msgid "Purchase"
 msgstr ""
 
 #: includes/class-beyond-tracking-admin.php:312
-msgid ""
-"On the thank-you page, once per order, with the order value, the products "
-"and the customer data for enhanced conversions."
+msgid "On the thank-you page, once per order, with the order value, the products and the customer data for enhanced conversions."
 msgstr ""
 
 #: includes/class-beyond-tracking-admin.php:316
@@ -350,17 +316,11 @@ msgid "Sales funnel"
 msgstr ""
 
 #: includes/class-beyond-tracking-admin.php:330
-msgid ""
-"Product view, add to cart and checkout: view_item, add_to_cart and "
-"begin_checkout in GA4; ViewContent, AddToCart and InitiateCheckout in the "
-"Pixel."
+msgid "Product view, add to cart and checkout: view_item, add_to_cart and begin_checkout in GA4; ViewContent, AddToCart and InitiateCheckout in the Pixel; contents_viewed, items_added and checkout_started in the ChatGPT Ads pixel."
 msgstr ""
 
 #: includes/class-beyond-tracking-admin.php:343
-msgid ""
-"Server-side connections. They recover the conversions that browsers block "
-"(Safari, ad blockers) and give the ad platforms better data. Each one works "
-"on its own."
+msgid "Server-side connections. They recover the conversions that browsers block (Safari, ad blockers) and give the ad platforms better data. Each one works on its own."
 msgstr ""
 
 #: includes/class-beyond-tracking-admin.php:347
@@ -368,9 +328,7 @@ msgid "Meta Conversions API"
 msgstr ""
 
 #: includes/class-beyond-tracking-admin.php:347
-msgid ""
-"Sends the Pixel events from the server too: WhatsApp, calls, email, forms "
-"and purchases. Meta keeps one of each pair, so nothing counts twice."
+msgid "Sends the Pixel events from the server too: WhatsApp, calls, email, forms and purchases. Meta keeps one of each pair, so nothing counts twice."
 msgstr ""
 
 #: includes/class-beyond-tracking-admin.php:351
@@ -378,9 +336,7 @@ msgid "Access token"
 msgstr ""
 
 #: includes/class-beyond-tracking-admin.php:351
-msgid ""
-"Events Manager → your Pixel → Settings → Conversions API → Generate access "
-"token."
+msgid "Events Manager → your Pixel → Settings → Conversions API → Generate access token."
 msgstr ""
 
 #: includes/class-beyond-tracking-admin.php:352
@@ -388,20 +344,15 @@ msgid "Test event code (optional)"
 msgstr ""
 
 #: includes/class-beyond-tracking-admin.php:352
-msgid ""
-"From Events Manager → Test events. While it is here, events only go to that "
-"tab: remove it when you finish."
+msgid "From Events Manager → Test events. While it is here, events only go to that tab: remove it when you finish."
 msgstr ""
 
 #: includes/class-beyond-tracking-admin.php:356
-msgid ""
-"Email and phone from the form are hashed (SHA-256) before leaving the site."
+msgid "Email and phone from the form are hashed (SHA-256) before leaving the site."
 msgstr ""
 
 #: includes/class-beyond-tracking-admin.php:357
-msgid ""
-"Purchases are sent when the order is paid, even if the customer never "
-"returns to the thank-you page."
+msgid "Purchases are sent when the order is paid, even if the customer never returns to the thank-you page."
 msgstr ""
 
 #: includes/class-beyond-tracking-admin.php:358
@@ -413,10 +364,7 @@ msgid "Google Ads enhanced conversions"
 msgstr ""
 
 #: includes/class-beyond-tracking-admin.php:365
-msgid ""
-"Adds the email and phone typed in the contact form to the conversion. Google "
-"receives them hashed and matches them with signed-in users: more conversions "
-"attributed to your ads."
+msgid "Adds the email and phone typed in the contact form to the conversion. Google receives them hashed and matches them with signed-in users: more conversions attributed to your ads."
 msgstr ""
 
 #: includes/class-beyond-tracking-admin.php:368
@@ -424,15 +372,11 @@ msgid "Default country code"
 msgstr ""
 
 #: includes/class-beyond-tracking-admin.php:368
-msgid ""
-"For phones typed without a country code. Chile 56, Peru 51, Mexico 52, Spain "
-"34."
+msgid "For phones typed without a country code. Chile 56, Peru 51, Mexico 52, Spain 34."
 msgstr ""
 
 #: includes/class-beyond-tracking-admin.php:371
-msgid ""
-"In Google Ads: Goals → Settings → Enhanced conversions for leads → turn it "
-"on and choose \"Google tag\"."
+msgid "In Google Ads: Goals → Settings → Enhanced conversions for leads → turn it on and choose \"Google tag\"."
 msgstr ""
 
 #: includes/class-beyond-tracking-admin.php:372
@@ -448,9 +392,7 @@ msgid "GA4 Measurement Protocol"
 msgstr ""
 
 #: includes/class-beyond-tracking-admin.php:379
-msgid ""
-"WooCommerce purchases that the browser could not send (closed tab, payment "
-"page that never came back) reach GA4 from the server 20 minutes later."
+msgid "WooCommerce purchases that the browser could not send (closed tab, payment page that never came back) reach GA4 from the server 20 minutes later."
 msgstr ""
 
 #: includes/class-beyond-tracking-admin.php:382
@@ -458,15 +400,11 @@ msgid "API secret"
 msgstr ""
 
 #: includes/class-beyond-tracking-admin.php:382
-msgid ""
-"GA4 → Admin → Data streams → your website → Measurement Protocol API secrets "
-"→ Create."
+msgid "GA4 → Admin → Data streams → your website → Measurement Protocol API secrets → Create."
 msgstr ""
 
 #: includes/class-beyond-tracking-admin.php:385
-msgid ""
-"Purchases the thank-you page already sent are skipped, so GA4 never counts "
-"one twice."
+msgid "Purchases the thank-you page already sent are skipped, so GA4 never counts one twice."
 msgstr ""
 
 #: includes/class-beyond-tracking-admin.php:386
@@ -493,11 +431,7 @@ msgid "Wait for cookie consent"
 msgstr ""
 
 #: includes/class-beyond-tracking-admin.php:425
-msgid ""
-"GA4, Google Ads and the Pixel start without cookies (Google Consent Mode v2) "
-"and switch on when the visitor accepts in the cookie banner. Google models "
-"the conversions of those who decline. Works with Complianz, CookieYes, "
-"Cookiebot and GDPR Cookie Compliance."
+msgid "GA4, Google Ads, the Pixel and the ChatGPT Ads pixel start without cookies (Google Consent Mode v2) and switch on when the visitor accepts in the cookie banner. Google models the conversions of those who decline. Works with Complianz, CookieYes, Cookiebot and GDPR Cookie Compliance."
 msgstr ""
 
 #: includes/class-beyond-tracking-admin.php:432
@@ -505,8 +439,7 @@ msgid "Lead source in form emails"
 msgstr ""
 
 #: includes/class-beyond-tracking-admin.php:433
-msgid ""
-"Remembers where each visitor came from: the campaign (UTM tags), the Google Ads click ID (gclid, gbraid or wbraid), the Meta ad click ID (fbclid), a search or another site. It adds this at the end of the email every contact form sends. The auto-reply to the visitor is left alone."
+msgid "Remembers where each visitor came from: the campaign (UTM tags), the Google Ads click ID (gclid, gbraid or wbraid), the Meta ad click ID (fbclid), a search or another site. It adds this at the end of the email every contact form sends. The auto-reply to the visitor is left alone."
 msgstr ""
 
 #: includes/class-beyond-tracking-admin.php:447
@@ -542,10 +475,7 @@ msgid "Check now"
 msgstr ""
 
 #: includes/class-beyond-tracking-admin.php:489
-msgid ""
-"Opens the homepage as a visitor and counts the tags in it: the same GA4, Ads "
-"or Pixel ID loaded twice, tags added by other plugins or the theme, Google "
-"Tag Manager."
+msgid "Opens the homepage as a visitor and counts the tags in it: the same GA4, Ads or Pixel ID loaded twice, tags added by other plugins or the theme, Google Tag Manager."
 msgstr ""
 
 #: includes/class-beyond-tracking-admin.php:497
@@ -557,9 +487,7 @@ msgid "Clear"
 msgstr ""
 
 #: includes/class-beyond-tracking-admin.php:502
-msgid ""
-"The last 50 requests to the Meta Conversions API and the GA4 Measurement "
-"Protocol, with Meta's or Google's answer."
+msgid "The last 50 requests to the Meta Conversions API and the GA4 Measurement Protocol, with Meta's or Google's answer."
 msgstr ""
 
 #: includes/class-beyond-tracking-admin.php:508
@@ -587,9 +515,7 @@ msgid "Error"
 msgstr ""
 
 #: includes/class-beyond-tracking-admin.php:527
-msgid ""
-"Nothing yet. Events appear here once an API is on and someone interacts with "
-"the site."
+msgid "Nothing yet. Events appear here once an API is on and someone interacts with the site."
 msgstr ""
 
 #: includes/class-beyond-tracking-admin.php:568
@@ -673,9 +599,7 @@ msgid "Google Ads has no conversions"
 msgstr ""
 
 #: includes/class-beyond-tracking-diagnostics.php:152
-msgid ""
-"The account is connected, but no event has a send_to. Add the conversion "
-"labels in Conversions."
+msgid "The account is connected, but no event has a send_to. Add the conversion labels in Conversions."
 msgstr ""
 
 #. translators: %d: number of conversions with a Google Ads label.
@@ -729,9 +653,7 @@ msgid "Another plugin also adds tracking tags"
 msgstr ""
 
 #: includes/class-beyond-tracking-diagnostics.php:182
-msgid ""
-"If it loads the same GA4, Ads or Pixel ID, visits and conversions are "
-"counted twice. Use the homepage check below to confirm."
+msgid "If it loads the same GA4, Ads or Pixel ID, visits and conversions are counted twice. Use the homepage check below to confirm."
 msgstr ""
 
 #: includes/class-beyond-tracking-diagnostics.php:187
@@ -747,9 +669,7 @@ msgid "Conversions API is in test mode"
 msgstr ""
 
 #: includes/class-beyond-tracking-diagnostics.php:189
-msgid ""
-"Events go to Test events, not to your campaigns. Remove the test code when "
-"you finish."
+msgid "Events go to Test events, not to your campaigns. Remove the test code when you finish."
 msgstr ""
 
 #: includes/class-beyond-tracking-diagnostics.php:191
@@ -789,10 +709,7 @@ msgid "Consent is on, but no known cookie banner is active"
 msgstr ""
 
 #: includes/class-beyond-tracking-diagnostics.php:205
-msgid ""
-"Until someone accepts cookies, GA4 and the Pixel work without cookies and "
-"the Pixel sends nothing. Install a banner (Complianz, CookieYes, Cookiebot) "
-"or call beyondTrackingConsent() from yours."
+msgid "Until someone accepts cookies, GA4 and the Pixel work without cookies and the Pixel sends nothing. Install a banner (Complianz, CookieYes, Cookiebot) or call beyondTrackingConsent() from yours."
 msgstr ""
 
 #. translators: %s: cookie banner plugin name.
@@ -822,9 +739,7 @@ msgid "Debug mode is on"
 msgstr ""
 
 #: includes/class-beyond-tracking-diagnostics.php:220
-msgid ""
-"It only affects administrators, but GA4 shows their visits in DebugView. "
-"Turn it off when you finish."
+msgid "It only affects administrators, but GA4 shows their visits in DebugView. Turn it off when you finish."
 msgstr ""
 
 #. translators: %d: HTTP status code.
@@ -862,15 +777,11 @@ msgid "The Google tag script is loaded %d times."
 msgstr ""
 
 #: includes/class-beyond-tracking-diagnostics.php:334
-msgid ""
-"Google Tag Manager is also on the page. Check that it does not fire the same "
-"GA4, Ads or Pixel tags."
+msgid "Google Tag Manager is also on the page. Check that it does not fire the same GA4, Ads or Pixel tags."
 msgstr ""
 
 #: includes/class-beyond-tracking-diagnostics.php:343
-msgid ""
-"Not found on the homepage. A cache may be serving an old copy: clear it and "
-"check again."
+msgid "Not found on the homepage. A cache may be serving an old copy: clear it and check again."
 msgstr ""
 
 #: includes/class-beyond-tracking-diagnostics.php:348
@@ -912,9 +823,7 @@ msgid "Add the GA4 Measurement ID and the API secret first."
 msgstr ""
 
 #: includes/class-beyond-tracking-server.php:605
-msgid ""
-"Google accepts the format. It does not confirm the API secret: check that "
-"purchases reach GA4 → Realtime."
+msgid "Google accepts the format. It does not confirm the API secret: check that purchases reach GA4 → Realtime."
 msgstr ""
 
 #: includes/class-beyond-tracking-source.php:74
@@ -969,4 +878,46 @@ msgid "Need custom WordPress development?"
 msgstr ""
 
 msgid "Let's talk"
+msgstr ""
+
+msgid "ChatGPT Ads Pixel ID (OpenAI)"
+msgstr ""
+
+msgid "ads.openai.com → Conversions → Data sources → your web Pixel. Leads, store steps and purchases are sent to it."
+msgstr ""
+
+msgid "ChatGPT Ads Conversions API (OpenAI)"
+msgstr ""
+
+msgid "Sends WooCommerce purchases (order_created) from the server too, when the order is paid. OpenAI keeps one of each pair with the pixel, so nothing counts twice."
+msgstr ""
+
+msgid "Conversions API key"
+msgstr ""
+
+msgid "ads.openai.com → Conversions → Data sources → your web Pixel → Conversions API key. It is not the Ads API key."
+msgstr ""
+
+msgid "Sends the ad click reference (oppref) and the browser reference (obref) the pixel stored, plus email, phone and name hashed (SHA-256)."
+msgstr ""
+
+msgid "Only WooCommerce purchases. Requires the ChatGPT Ads Pixel ID in General."
+msgstr ""
+
+msgid "ChatGPT Ads pixel connected"
+msgstr ""
+
+msgid "ChatGPT Ads Conversions API is on but incomplete"
+msgstr ""
+
+msgid "It needs the ChatGPT Ads Pixel ID and the Conversions API key."
+msgstr ""
+
+msgid "ChatGPT Ads Conversions API has nothing to send"
+msgstr ""
+
+msgid "Add the ChatGPT Ads Pixel ID and the Conversions API key first."
+msgstr ""
+
+msgid "OpenAI accepts the Pixel ID and the key. It was a validation only: no conversion was recorded."
 msgstr ""

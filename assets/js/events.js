@@ -2,8 +2,8 @@
  * Beyond Tracking: click and form listeners.
  *
  * Sends each interaction to GA4 (gtag), optionally as a Google Ads conversion (send_to),
- * and to the Meta Pixel when it is present. With the Conversions API on, the same event goes
- * to the server with the same event ID, so Meta counts it once. Every event is sent at most
+ * to the Meta Pixel and to the ChatGPT Ads pixel when they are present. With the Conversions API
+ * on, the same event goes to the server with the same event ID, so Meta counts it once. Every event is sent at most
  * once per page view.
  *
  * Plain JavaScript with no dependencies: it works even when an optimization plugin delays
@@ -216,6 +216,35 @@
 		} catch (e) {}
 	}
 
+	/* ChatGPT Ads (OpenAI) pixel. Standard events only for leads; calls and email links go as
+	 * custom events with the GA4 name (llamada, mail_to). */
+	var OPENAI_STANDARD = ['appointment_scheduled', 'checkout_started', 'contents_viewed', 'custom', 'items_added',
+		'lead_created', 'order_created', 'page_viewed', 'registration_completed', 'subscription_created', 'trial_started'];
+
+	function openaiName(key) {
+		if (key === 'whatsapp' || key === 'form') {
+			return { type: 'lead_created' };
+		}
+		var name = String(config.events[key] || '').replace(/[^A-Za-z0-9_-]+/g, '_').toLowerCase().slice(0, 64).replace(/^[_-]+|[_-]+$/g, '');
+		return name && OPENAI_STANDARD.indexOf(name) === -1 ? { type: 'custom', name: name } : null;
+	}
+
+	function openai(key, id) {
+		if (!config.openai || typeof window.oaiq !== 'function') {
+			return '';
+		}
+		var ev = openaiName(key);
+		if (!ev) {
+			return '';
+		}
+		if (ev.type === 'custom') {
+			window.oaiq('measure', 'custom', { type: 'custom' }, { custom_event_name: ev.name, event_id: id });
+			return ev.name;
+		}
+		window.oaiq('measure', ev.type, { type: 'customer_action' }, { event_id: id });
+		return ev.type;
+	}
+
 	function pixel(names, id) {
 		if (!hasPixel()) {
 			return;
@@ -256,7 +285,8 @@
 		}
 		pixel(metaNames, id);
 		toServer(id, metaNames, contact);
-		log(key + ' -> ' + eventName + (config.capi ? ' (+ Conversions API)' : ''));
+		var oa = openai(key, id);
+		log(key + ' -> ' + eventName + (config.capi ? ' (+ Conversions API)' : '') + (oa ? ' / ChatGPT Ads ' + oa : ''));
 	}
 
 	/**

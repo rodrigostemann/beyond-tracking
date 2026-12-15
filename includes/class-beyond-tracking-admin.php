@@ -96,7 +96,13 @@ class Beyond_Tracking_Admin {
 		$this->guard();
 		$which  = isset( $_POST['which'] ) ? sanitize_key( wp_unslash( $_POST['which'] ) ) : '';
 		$server = new Beyond_Tracking_Server( $this->options );
-		$result = 'ga4' === $which ? $server->test_ga4() : $server->test_meta();
+		if ( 'ga4' === $which ) {
+			$result = $server->test_ga4();
+		} elseif ( 'openai' === $which ) {
+			$result = $server->test_openai();
+		} else {
+			$result = $server->test_meta();
+		}
 		wp_send_json_success( $result );
 	}
 
@@ -237,11 +243,13 @@ class Beyond_Tracking_Admin {
 				$this->field_card( 'ga4_id', 'chart', __( 'GA4 Measurement ID', 'beyond-tracking' ), 'G-XXXXXXXXXX', __( 'GA4 → Admin → Data streams → your website.', 'beyond-tracking' ), '/^G-[A-Z0-9]{6,}$/', true );
 				$this->field_card( 'ads_id', 'megaphone', __( 'Google Ads ID', 'beyond-tracking' ), 'AW-123456789', __( 'Google Ads → Goals → Conversions → a conversion → Tag setup. The part before the slash.', 'beyond-tracking' ), '/^AW-\d{6,}$/' );
 				$this->field_card( 'fb_pixel_id', 'users', __( 'Meta Pixel ID', 'beyond-tracking' ), '123456789012345', __( 'Events Manager → Data sources → your Pixel (dataset).', 'beyond-tracking' ), '/^\d{14,17}$/' );
+				$this->field_card( 'oai_pixel_id', 'sparkle', __( 'ChatGPT Ads Pixel ID (OpenAI)', 'beyond-tracking' ), '', __( 'ads.openai.com → Conversions → Data sources → your web Pixel. Leads, store steps and purchases are sent to it.', 'beyond-tracking' ), '/^[A-Za-z0-9_-]{4,64}$/' );
 				$this->toggle_card(
 					'debug',
 					'bug',
 					__( 'Debug mode', 'beyond-tracking' ),
-					__( 'Only for logged-in administrators: every event is printed in the browser console and their visits appear in GA4 DebugView. Visitors never see it.', 'beyond-tracking' )
+					__( 'Only for logged-in administrators: every event is printed in the browser console and their visits appear in GA4 DebugView. Visitors never see it.', 'beyond-tracking' ),
+					true
 				);
 				?>
 			</div>
@@ -254,23 +262,23 @@ class Beyond_Tracking_Admin {
 		list( $form_plugin, $form_selector ) = Beyond_Tracking_Diagnostics::form_suggestion();
 		?>
 		<section class="bt-panel" id="bt-panel-events" role="tabpanel" aria-labelledby="bt-tab-events" hidden>
-			<p class="bt-panel-intro"><?php esc_html_e( 'Each interaction goes to GA4 with its event name and, with a label, counts as a Google Ads conversion. The Meta Pixel gets the matching standard event.', 'beyond-tracking' ); ?></p>
+			<p class="bt-panel-intro"><?php esc_html_e( 'Each interaction goes to GA4 with its event name and, with a label, counts as a Google Ads conversion. The Meta Pixel and the ChatGPT Ads pixel get the matching event.', 'beyond-tracking' ); ?></p>
 			<div class="bt-stack">
 				<?php
-				$this->fold_open( 'whatsapp', 'message', __( 'WhatsApp', 'beyond-tracking' ), __( 'Counts only when WhatsApp actually opens: wa.me links, Joinchat opening the chat or your own selectors.', 'beyond-tracking' ), $this->pills( 'whatsapp', 'Lead' ) );
+				$this->fold_open( 'whatsapp', 'message', __( 'WhatsApp', 'beyond-tracking' ), __( 'Counts only when WhatsApp actually opens: wa.me links, Joinchat opening the chat or your own selectors.', 'beyond-tracking' ), $this->pills( 'whatsapp', 'Lead', 'lead_created' ) );
 				$this->event_fields( 'whatsapp' );
 				$this->text_field( 'whatsapp_selector', __( 'Extra selectors', 'beyond-tracking' ), '#my-chat-button, .other-button', __( 'Chatbots or buttons that open WhatsApp without a wa.me link. Separate with commas.', 'beyond-tracking' ), true );
 				$this->fold_close();
 
-				$this->fold_open( 'call', 'phone', __( 'Phone call', 'beyond-tracking' ), __( 'Any tel: link, including floating call buttons.', 'beyond-tracking' ), $this->pills( 'call', $v['call_event'] ) );
+				$this->fold_open( 'call', 'phone', __( 'Phone call', 'beyond-tracking' ), __( 'Any tel: link, including floating call buttons.', 'beyond-tracking' ), $this->pills( 'call', $v['call_event'], Beyond_Tracking_OpenAI::custom_name( $v['call_event'] ) ) );
 				$this->event_fields( 'call' );
 				$this->fold_close();
 
-				$this->fold_open( 'email', 'mail', __( 'Email', 'beyond-tracking' ), __( 'Any mailto: link. Contact forms are counted separately.', 'beyond-tracking' ), $this->pills( 'email', $v['email_event'] ) );
+				$this->fold_open( 'email', 'mail', __( 'Email', 'beyond-tracking' ), __( 'Any mailto: link. Contact forms are counted separately.', 'beyond-tracking' ), $this->pills( 'email', $v['email_event'], Beyond_Tracking_OpenAI::custom_name( $v['email_event'] ) ) );
 				$this->event_fields( 'email' );
 				$this->fold_close();
 
-				$this->fold_open( 'form', 'file', __( 'Contact form', 'beyond-tracking' ), __( 'Counted once the form is sent. With Contact Form 7, only when the message really went out.', 'beyond-tracking' ), $this->pills( 'form', 'Contact' ), '' === trim( $v['form_selector'] ) );
+				$this->fold_open( 'form', 'file', __( 'Contact form', 'beyond-tracking' ), __( 'Counted once the form is sent. With Contact Form 7, only when the message really went out.', 'beyond-tracking' ), $this->pills( 'form', 'Contact', 'lead_created' ), '' === trim( $v['form_selector'] ) );
 				$this->event_fields( 'form' );
 				$suggest = '';
 				if ( $form_selector && '' === trim( $v['form_selector'] ) ) {
@@ -303,7 +311,7 @@ class Beyond_Tracking_Admin {
 			<p class="bt-panel-intro"><?php esc_html_e( 'WooCommerce: the purchase with its value and products, and the steps before it.', 'beyond-tracking' ); ?></p>
 			<div class="bt-stack">
 				<?php
-				$this->fold_open( 'purchase', 'cart', __( 'Purchase', 'beyond-tracking' ), __( 'On the thank-you page, once per order, with the order value, the products and the customer data for enhanced conversions.', 'beyond-tracking' ), $this->pills( 'purchase', 'Purchase' ), false );
+				$this->fold_open( 'purchase', 'cart', __( 'Purchase', 'beyond-tracking' ), __( 'On the thank-you page, once per order, with the order value, the products and the customer data for enhanced conversions.', 'beyond-tracking' ), $this->pills( 'purchase', 'Purchase', 'order_created' ), false );
 				?>
 				<div class="bt-fields">
 					<?php
@@ -321,7 +329,7 @@ class Beyond_Tracking_Admin {
 					'ecommerce',
 					'funnel',
 					__( 'Sales funnel', 'beyond-tracking' ),
-					__( 'Product view, add to cart and checkout: view_item, add_to_cart and begin_checkout in GA4; ViewContent, AddToCart and InitiateCheckout in the Pixel.', 'beyond-tracking' ),
+					__( 'Product view, add to cart and checkout: view_item, add_to_cart and begin_checkout in GA4; ViewContent, AddToCart and InitiateCheckout in the Pixel; contents_viewed, items_added and checkout_started in the ChatGPT Ads pixel.', 'beyond-tracking' ),
 					true
 				);
 				?>
@@ -367,6 +375,20 @@ class Beyond_Tracking_Admin {
 					<li><?php esc_html_e( 'Requires the Google Ads ID in General. No token needed.', 'beyond-tracking' ); ?></li>
 				</ul>
 				<?php
+				$this->fold_close();
+
+				// OpenAI Conversions API (ChatGPT Ads).
+				$this->fold_open( 'oai_capi', 'sparkle', __( 'ChatGPT Ads Conversions API (OpenAI)', 'beyond-tracking' ), __( 'Sends WooCommerce purchases (order_created) from the server too, when the order is paid. OpenAI keeps one of each pair with the pixel, so nothing counts twice.', 'beyond-tracking' ), array(), false, 'oai_capi', $this->options->is_oai_capi_ready() );
+				?>
+				<div class="bt-fields">
+					<?php $this->secret_field( 'oai_capi_key', __( 'Conversions API key', 'beyond-tracking' ), __( 'ads.openai.com → Conversions → Data sources → your web Pixel → Conversions API key. It is not the Ads API key.', 'beyond-tracking' ) ); ?>
+				</div>
+				<ul class="bt-points">
+					<li><?php esc_html_e( 'Sends the ad click reference (oppref) and the browser reference (obref) the pixel stored, plus email, phone and name hashed (SHA-256).', 'beyond-tracking' ); ?></li>
+					<li><?php esc_html_e( 'Only WooCommerce purchases. Requires the ChatGPT Ads Pixel ID in General.', 'beyond-tracking' ); ?></li>
+				</ul>
+				<?php
+				$this->test_row( 'openai' );
 				$this->fold_close();
 
 				// GA4 Measurement Protocol.
@@ -416,7 +438,7 @@ class Beyond_Tracking_Admin {
 					'consent',
 					'cookie',
 					__( 'Wait for cookie consent', 'beyond-tracking' ),
-					__( 'GA4, Google Ads and the Pixel start without cookies (Google Consent Mode v2) and switch on when the visitor accepts in the cookie banner. Google models the conversions of those who decline. Works with Complianz, CookieYes, Cookiebot and GDPR Cookie Compliance.', 'beyond-tracking' ),
+					__( 'GA4, Google Ads, the Pixel and the ChatGPT Ads pixel start without cookies (Google Consent Mode v2) and switch on when the visitor accepts in the cookie banner. Google models the conversions of those who decline. Works with Complianz, CookieYes, Cookiebot and GDPR Cookie Compliance.', 'beyond-tracking' ),
 					false,
 					$badge
 				);
@@ -509,7 +531,7 @@ class Beyond_Tracking_Admin {
 								<?php foreach ( $log as $row ) : ?>
 									<tr>
 										<td><?php echo esc_html( wp_date( 'j M · H:i', (int) $row['t'] ) ); ?></td>
-										<td><?php echo 'ga4' === $row['c'] ? 'GA4' : 'Meta'; ?></td>
+										<td><?php echo esc_html( 'ga4' === $row['c'] ? 'GA4' : ( 'openai' === $row['c'] ? 'OpenAI' : 'Meta' ) ); ?></td>
 										<td><code><?php echo esc_html( $row['e'] ); ?></code></td>
 										<td><span class="bt-pill bt-pill-<?php echo $row['ok'] ? 'ok' : 'bad'; ?>"><?php echo $row['ok'] ? esc_html__( 'Sent', 'beyond-tracking' ) : esc_html__( 'Error', 'beyond-tracking' ); ?></span> <small><?php echo esc_html( $row['m'] ); ?></small></td>
 									</tr>
@@ -647,11 +669,11 @@ class Beyond_Tracking_Admin {
 	}
 
 	/**
-	 * Where an event goes: GA4 always, Ads with a label, Meta with a Pixel.
+	 * Where an event goes: GA4 always, Ads with a label, Meta and ChatGPT Ads with their pixels.
 	 *
 	 * @return string[]
 	 */
-	private function pills( $key, $meta_event ) {
+	private function pills( $key, $meta_event, $openai_event = '' ) {
 		$pills = array();
 		if ( '' !== trim( $this->v['ga4_id'] ) ) {
 			$pills[] = 'GA4';
@@ -661,6 +683,9 @@ class Beyond_Tracking_Admin {
 		}
 		if ( '' !== trim( $this->v['fb_pixel_id'] ) ) {
 			$pills[] = 'Meta · ' . $meta_event;
+		}
+		if ( '' !== trim( $this->v['oai_pixel_id'] ) && '' !== $openai_event ) {
+			$pills[] = 'ChatGPT · ' . $openai_event;
 		}
 		return $pills;
 	}
@@ -754,6 +779,7 @@ class Beyond_Tracking_Admin {
 			'search'    => '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
 			'list'      => '<path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/>',
 			'chevron'   => '<path d="m6 9 6 6 6-6"/>',
+			'sparkle'   => '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
 		);
 		$path = isset( $paths[ $name ] ) ? $paths[ $name ] : $paths['target'];
 		return '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $path . '</svg>';

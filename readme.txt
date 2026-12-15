@@ -1,18 +1,18 @@
 === Beyond Tracking ===
 Contributors: rodrigostemann
-Tags: google analytics, ga4, google ads, meta pixel, conversions api
+Tags: google analytics, ga4, google ads, meta pixel, chatgpt ads
 Requires at least: 5.8
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 7.0.2
+Stable tag: 7.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-GA4, Google Ads and Meta Pixel with click, form and WooCommerce tracking, plus Meta Conversions API and GA4 Measurement Protocol. No Tag Manager needed.
+GA4, Google Ads, Meta Pixel and the ChatGPT Ads pixel with click, form and WooCommerce tracking, plus server-side events. No Tag Manager needed.
 
 == Description ==
 
-Beyond Tracking installs GA4, an optional Google Ads account and the Meta Pixel, and tracks:
+Beyond Tracking installs GA4, an optional Google Ads account, the Meta Pixel and the ChatGPT Ads (OpenAI) pixel, and tracks:
 
 * WhatsApp clicks (Joinchat, wa.me links and custom selectors)
 * Phone (tel:) and email (mailto:) clicks
@@ -25,6 +25,7 @@ Every event can also be sent as a Google Ads conversion (send_to).
 Optional, each with its own switch:
 
 * Meta Conversions API: the same events from the server, deduplicated with the Pixel through a shared event_id. Purchases are sent when the order is paid.
+* OpenAI Conversions API (ChatGPT Ads): WooCommerce purchases from the server, deduplicated with the pixel through the order ID.
 * Google Ads enhanced conversions for leads: email and phone from the contact form.
 * GA4 Measurement Protocol: purchases the browser could not send.
 * Cookie consent (Google Consent Mode v2 and the Pixel consent API), reading Complianz, CookieYes, Cookiebot and others. Off by default.
@@ -40,6 +41,11 @@ Built by Rodrigo Stemann at Beyond Agency.
 3. Go to Settings → Beyond Tracking and enter your GA4 Measurement ID.
 
 == Changelog ==
+
+= 7.1.0 =
+* ChatGPT Ads (OpenAI) pixel: add its Pixel ID in General. Contact forms and WhatsApp go as lead_created, phone and email clicks as custom events with their GA4 names, and the WooCommerce funnel as contents_viewed, items_added, checkout_started and order_created (value in the currency's minor unit, the order as event_id).
+* Optional OpenAI Conversions API for paid WooCommerce purchases, with the ad click reference (oppref), the browser reference (obref) and hashed customer data. Connection test by validation only.
+* Cookie consent also switches the ChatGPT Ads pixel; the homepage scan and Diagnostics check it too.
 
 = 7.0.2 =
 * Lead source: the settings and the form emails now name the click IDs it reads (gclid, gbraid, wbraid for Google Ads; fbclid for Meta).

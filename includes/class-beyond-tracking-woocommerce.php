@@ -1,7 +1,7 @@
 <?php
 /**
  * WooCommerce funnel: view_item, add_to_cart, begin_checkout and purchase
- * (GA4 / Google Ads and the matching Meta Pixel events).
+ * (GA4 / Google Ads and the matching Meta Pixel and ChatGPT Ads pixel events).
  *
  * Internal keys (session queue, order meta, sessionStorage) keep their names from earlier
  * versions so an update never re-sends events that were already tracked.
@@ -87,8 +87,16 @@ class Beyond_Tracking_WooCommerce {
 		return $item;
 	}
 
+	/** GA4 event => ChatGPT Ads (OpenAI) standard event. */
+	const OPENAI_EVENTS = array(
+		'view_item'      => 'contents_viewed',
+		'add_to_cart'    => 'items_added',
+		'begin_checkout' => 'checkout_started',
+	);
+
 	/**
-	 * Builds one event for GA4/Ads ("ga"/"gp") and Meta ("fb"/"fp") from a list of items.
+	 * Builds one event for GA4/Ads ("ga"/"gp"), Meta ("fb"/"fp") and, with its pixel, ChatGPT Ads
+	 * ("oa"/"op") from a list of items.
 	 */
 	private function event( $ga_name, $fb_name, array $items, array $extra_fb = array() ) {
 		$currency = get_woocommerce_currency();
@@ -104,7 +112,7 @@ class Beyond_Tracking_WooCommerce {
 		}
 		$value = round( $value, wc_get_price_decimals() );
 
-		return array(
+		$event = array(
 			'ga' => $ga_name,
 			'gp' => array(
 				'currency' => $currency,
@@ -123,6 +131,12 @@ class Beyond_Tracking_WooCommerce {
 				$extra_fb
 			),
 		);
+
+		if ( $this->options->is_oai_ready() && isset( self::OPENAI_EVENTS[ $ga_name ] ) ) {
+			$event['oa'] = self::OPENAI_EVENTS[ $ga_name ];
+			$event['op'] = Beyond_Tracking_OpenAI::contents_data( $items, $value, $currency );
+		}
+		return $event;
 	}
 
 	private function has_session() {
@@ -239,6 +253,9 @@ class Beyond_Tracking_WooCommerce {
 					}
 					if (typeof gtag === 'function') { gtag('event', e.ga, e.gp); }
 					if (e.fb && typeof fbq === 'function') { fbq('track', e.fb, e.fp); }
+					if (e.oa && typeof oaiq === 'function') {
+						if (e.id) { oaiq('measure', e.oa, e.op, { event_id: e.id }); } else { oaiq('measure', e.oa, e.op); }
+					}
 					if (debug) { console.log('[Beyond Tracking] WooCommerce -> ' + e.ga, e.gp); }
 				}
 			}
@@ -258,7 +275,7 @@ class Beyond_Tracking_WooCommerce {
 	/* ------------------------------------------------------------------
 	 * purchase
 	 *
-	 * GA4 + Google Ads conversion (with enhanced conversions data) + Meta Pixel.
+	 * GA4 + Google Ads conversion (with enhanced conversions data) + Meta Pixel + ChatGPT Ads pixel.
 	 * The order is flagged so reloading the thank-you page never counts it twice.
 	 * ------------------------------------------------------------------ */
 
@@ -338,6 +355,10 @@ class Beyond_Tracking_WooCommerce {
 			'content_type' => 'product',
 		);
 
+		$oai_payload = $this->options->is_oai_ready()
+			? Beyond_Tracking_OpenAI::contents_data( $items, $ga_payload['value'], $ga_payload['currency'] )
+			: null;
+
 		$order->update_meta_data( self::ORDER_META, current_time( 'mysql' ) );
 		$order->save_meta_data();
 		?>
@@ -352,6 +373,12 @@ class Beyond_Tracking_WooCommerce {
 			<?php if ( '' !== $pixel_id ) : ?>
 			if (typeof fbq === 'function') {
 				fbq('track', 'Purchase', <?php echo wp_json_encode( $fb_payload ); ?>, { eventID: 'wc_order_<?php echo (int) $order->get_id(); ?>' });
+			}
+			<?php endif; ?>
+			<?php if ( $oai_payload ) : ?>
+			if (typeof oaiq === 'function') {
+				// Same ID the OpenAI Conversions API uses (Beyond_Tracking_Server::openai_purchase_event).
+				oaiq('measure', 'order_created', <?php echo wp_json_encode( $oai_payload ); ?>, { event_id: 'wc_order_<?php echo (int) $order->get_id(); ?>' });
 			}
 			<?php endif; ?>
 			<?php if ( $debug ) : ?>

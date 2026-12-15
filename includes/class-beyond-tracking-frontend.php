@@ -1,6 +1,6 @@
 <?php
 /**
- * Front-end output: gtag (GA4 + Google Ads), Meta Pixel, cookie consent and the
+ * Front-end output: gtag (GA4 + Google Ads), Meta Pixel, ChatGPT Ads pixel, cookie consent and the
  * click/form listeners.
  *
  * @package BeyondTracking
@@ -24,6 +24,7 @@ class Beyond_Tracking_Frontend {
 	public function register() {
 		add_action( 'wp_head', array( $this, 'print_gtag' ), 1 );
 		add_action( 'wp_head', array( $this, 'print_meta_pixel' ), 2 );
+		add_action( 'wp_head', array( $this, 'print_openai_pixel' ), 2 );
 		add_action( 'wp_head', array( $this, 'print_consent_bridge' ), 3 );
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_events_script' ) );
 		add_filter( 'rocket_delay_js_exclusions', array( $this, 'wp_rocket_exclusions' ) );
@@ -47,6 +48,8 @@ class Beyond_Tracking_Frontend {
 				'beyond-tracking/assets/js/events.js',
 				'beyondTrackingConfig',
 				'beyondTrackingConsent',
+				'bzrcdn.openai.com',
+				'oaiq',
 			)
 		);
 	}
@@ -112,8 +115,35 @@ class Beyond_Tracking_Frontend {
 	}
 
 	/**
-	 * Reads the choice made in the cookie banner and passes it to Google (consent update) and
-	 * Meta (fbq consent). Works with Complianz, CookieYes, Cookiebot, GDPR Cookie Consent and
+	 * ChatGPT Ads (OpenAI) Measurement Pixel. On load it keeps the ad click reference (oppref)
+	 * in a first-party cookie; events are sent by events.js and the WooCommerce funnel. With
+	 * cookie consent on, it sends nothing until the visitor accepts.
+	 */
+	public function print_openai_pixel() {
+		if ( ! $this->options->is_oai_ready() ) {
+			return;
+		}
+		$init = array( 'pixelId' => $this->options->get( 'oai_pixel_id' ) );
+		if ( $this->options->is_debug() ) {
+			$init['debug'] = true;
+		}
+		?>
+		<!-- ChatGPT Ads pixel (Beyond Tracking) -->
+		<script>
+			(function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments);};q.q=[];w.oaiq=q;
+			var js=d.createElement(s);js.async=true;js.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(js,f);
+			})(window,document,'script','https://bzrcdn.openai.com/sdk/oaiq.min.js');
+			<?php if ( $this->options->is_on( 'consent' ) ) : ?>
+			oaiq('consent', false);
+			<?php endif; ?>
+			oaiq('init', <?php echo wp_json_encode( $init ); ?>);
+		</script>
+		<?php
+	}
+
+	/**
+	 * Reads the choice made in the cookie banner and passes it to Google (consent update),
+	 * Meta (fbq consent) and the ChatGPT Ads pixel (oaiq consent). Works with Complianz, CookieYes, Cookiebot, GDPR Cookie Consent and
 	 * GDPR Cookie Compliance by reading their cookies; any other banner can call
 	 * window.beyondTrackingConsent(adsGranted, statsGranted).
 	 *
@@ -150,6 +180,7 @@ class Beyond_Tracking_Frontend {
 					w.gtag('consent', 'update', { ad_storage: ads, ad_user_data: ads, ad_personalization: ads, analytics_storage: s.stats ? 'granted' : 'denied' });
 				}
 				if (typeof w.fbq === 'function') { w.fbq('consent', s.ads ? 'grant' : 'revoke'); }
+				if (typeof w.oaiq === 'function') { w.oaiq('consent', !!s.ads); }
 				d.cookie = 'bt_consent=' + (s.ads ? 1 : 0) + ';path=/;max-age=31536000;SameSite=Lax';
 			}
 			function check(){ apply(read()); }
@@ -198,6 +229,7 @@ class Beyond_Tracking_Frontend {
 				'events'   => $o['form_meta_event'],
 				'ga4'      => $o['form_meta_ga4'],
 			),
+			'openai'           => $this->options->is_oai_ready(),
 			'capi'             => $this->options->is_capi_ready() ? esc_url_raw( rest_url( Beyond_Tracking_Server::REST_NAMESPACE . '/event' ) ) : '',
 			'enhanced'         => $this->options->is_enhanced_ready(),
 			'phoneCountry'     => $o['phone_country'],
