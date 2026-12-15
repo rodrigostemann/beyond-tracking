@@ -45,12 +45,6 @@ msgstr "¿Vaciar el registro?"
 msgid "Not allowed."
 msgstr "No permitido."
 
-#. translators: 1: server-side connections turned on, 2: total.
-#: includes/class-beyond-tracking-admin.php:148
-#, php-format
-msgid "Server APIs: %1$d of %2$d"
-msgstr "APIs de servidor: %1$d de %2$d"
-
 #. translators: 1: checks passed, 2: total checks.
 #: includes/class-beyond-tracking-admin.php:160
 #, php-format

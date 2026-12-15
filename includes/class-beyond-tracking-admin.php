@@ -131,7 +131,6 @@ class Beyond_Tracking_Admin {
 		foreach ( array( 'whatsapp', 'call', 'email', 'form', 'purchase' ) as $key ) {
 			$conversions += '' !== trim( $v[ $key . '_send_to' ] ) ? 1 : 0;
 		}
-		$apis = (int) $o->is_capi_ready() + (int) $o->is_enhanced_ready() + (int) $o->is_mp_ready();
 		?>
 		<div class="wrap beyondtrack">
 			<h1 class="screen-reader-text">Beyond Tracking</h1>
@@ -142,12 +141,6 @@ class Beyond_Tracking_Admin {
 						<h2>Beyond Tracking</h2>
 						<span class="bt-chip">v<?php echo esc_html( BEYOND_TRACKING_VERSION ); ?></span>
 					</div>
-					<span class="bt-chip">
-						<?php
-						/* translators: 1: server-side connections turned on, 2: total. */
-						echo esc_html( sprintf( __( 'Server APIs: %1$d of %2$d', 'beyond-tracking' ), $apis, 3 ) );
-						?>
-					</span>
 				</div>
 
 				<div class="bt-hero-grid">
