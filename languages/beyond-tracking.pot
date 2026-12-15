@@ -506,9 +506,7 @@ msgstr ""
 
 #: includes/class-beyond-tracking-admin.php:433
 msgid ""
-"Remembers where each visitor came from (campaign, Google or Meta ad, search, "
-"another site) and adds it at the end of the email every contact form sends. "
-"The auto-reply to the visitor is left alone."
+"Remembers where each visitor came from: the campaign (UTM tags), the Google Ads click ID (gclid, gbraid or wbraid), the Meta ad click ID (fbclid), a search or another site. It adds this at the end of the email every contact form sends. The auto-reply to the visitor is left alone."
 msgstr ""
 
 #: includes/class-beyond-tracking-admin.php:447
@@ -940,11 +938,11 @@ msgid "Ad"
 msgstr ""
 
 #: includes/class-beyond-tracking-source.php:79
-msgid "Google Ads click"
+msgid "Google Ads click (gclid)"
 msgstr ""
 
 #: includes/class-beyond-tracking-source.php:80
-msgid "Meta ad click"
+msgid "Meta ad click (fbclid)"
 msgstr ""
 
 #: includes/class-beyond-tracking-source.php:81

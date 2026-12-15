@@ -441,8 +441,8 @@ msgid "Lead source in form emails"
 msgstr "Origen del lead en los correos de formularios"
 
 #: includes/class-beyond-tracking-admin.php:433
-msgid "Remembers where each visitor came from (campaign, Google or Meta ad, search, another site) and adds it at the end of the email every contact form sends. The auto-reply to the visitor is left alone."
-msgstr "Recuerda de dónde llegó cada visitante (campaña, anuncio de Google o Meta, búsqueda, otro sitio) y lo agrega al final del correo que envía cada formulario. La respuesta automática al visitante no se toca."
+msgid "Remembers where each visitor came from: the campaign (UTM tags), the Google Ads click ID (gclid, gbraid or wbraid), the Meta ad click ID (fbclid), a search or another site. It adds this at the end of the email every contact form sends. The auto-reply to the visitor is left alone."
+msgstr "Recuerda de dónde llegó cada visitante: la campaña (etiquetas UTM), el identificador de clic de Google Ads (gclid, gbraid o wbraid), el identificador de clic de Meta (fbclid), una búsqueda u otro sitio. Lo agrega al final del correo que envía cada formulario. La respuesta automática al visitante no se toca."
 
 #: includes/class-beyond-tracking-admin.php:447
 msgid "OK"
@@ -849,12 +849,12 @@ msgid "Ad"
 msgstr "Anuncio"
 
 #: includes/class-beyond-tracking-source.php:79
-msgid "Google Ads click"
-msgstr "Clic en Google Ads"
+msgid "Google Ads click (gclid)"
+msgstr "Clic en Google Ads (gclid)"
 
 #: includes/class-beyond-tracking-source.php:80
-msgid "Meta ad click"
-msgstr "Clic en anuncio de Meta"
+msgid "Meta ad click (fbclid)"
+msgstr "Clic en anuncio de Meta (fbclid)"
 
 #: includes/class-beyond-tracking-source.php:81
 msgid "Landing page"

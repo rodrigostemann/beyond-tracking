@@ -4,7 +4,7 @@ Tags: google analytics, ga4, google ads, meta pixel, conversions api
 Requires at least: 5.8
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 7.0.1
+Stable tag: 7.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -40,6 +40,9 @@ Built by Rodrigo Stemann at Beyond Agency.
 3. Go to Settings → Beyond Tracking and enter your GA4 Measurement ID.
 
 == Changelog ==
+
+= 7.0.2 =
+* Lead source: the settings and the form emails now name the click IDs it reads (gclid, gbraid, wbraid for Google Ads; fbclid for Meta).
 
 = 7.0.1 =
 * Beyond wordmark in the settings header; the server APIs counter is gone.

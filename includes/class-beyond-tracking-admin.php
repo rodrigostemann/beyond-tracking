@@ -424,7 +424,7 @@ class Beyond_Tracking_Admin {
 					'lead_source',
 					'compass',
 					__( 'Lead source in form emails', 'beyond-tracking' ),
-					__( 'Remembers where each visitor came from (campaign, Google or Meta ad, search, another site) and adds it at the end of the email every contact form sends. The auto-reply to the visitor is left alone.', 'beyond-tracking' ),
+					__( 'Remembers where each visitor came from: the campaign (UTM tags), the Google Ads click ID (gclid, gbraid or wbraid), the Meta ad click ID (fbclid), a search or another site. It adds this at the end of the email every contact form sends. The auto-reply to the visitor is left alone.', 'beyond-tracking' ),
 					false,
 					'',
 					$example

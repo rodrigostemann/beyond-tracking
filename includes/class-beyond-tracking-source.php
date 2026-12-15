@@ -76,8 +76,8 @@ class Beyond_Tracking_Source {
 			'campaign' => __( 'Campaign', 'beyond-tracking' ),
 			'term'     => __( 'Keyword', 'beyond-tracking' ),
 			'content'  => __( 'Ad', 'beyond-tracking' ),
-			'gclid'    => __( 'Google Ads click', 'beyond-tracking' ),
-			'fbclid'   => __( 'Meta ad click', 'beyond-tracking' ),
+			'gclid'    => __( 'Google Ads click (gclid)', 'beyond-tracking' ),
+			'fbclid'   => __( 'Meta ad click (fbclid)', 'beyond-tracking' ),
 			'landing'  => __( 'Landing page', 'beyond-tracking' ),
 			'date'     => __( 'First visit', 'beyond-tracking' ),
 		);

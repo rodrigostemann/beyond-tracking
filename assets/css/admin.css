@@ -1121,7 +1121,8 @@
 
 .bt-example em {
 	display: inline-block;
-	min-width: 140px;
+	min-width: 190px;
+	padding-right: 12px;
 	color: var(--bt-muted);
 	font-style: normal;
 }
