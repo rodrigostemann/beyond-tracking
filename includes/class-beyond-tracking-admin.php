@@ -311,7 +311,7 @@ class Beyond_Tracking_Admin {
 			<p class="bt-panel-intro"><?php esc_html_e( 'WooCommerce: the purchase with its value and products, and the steps before it.', 'beyond-tracking' ); ?></p>
 			<div class="bt-stack">
 				<?php
-				$this->fold_open( 'purchase', 'cart', __( 'Purchase', 'beyond-tracking' ), __( 'On the thank-you page, once per order, with the order value, the products and the customer data for enhanced conversions.', 'beyond-tracking' ), $this->pills( 'purchase', 'Purchase', 'order_created' ), false );
+				$this->fold_open( 'purchase', 'cart', __( 'Purchase', 'beyond-tracking' ), __( 'On the thank-you page, once per order, with the order value and the products. With enhanced conversions on, also the customer data for Google Ads.', 'beyond-tracking' ), $this->pills( 'purchase', 'Purchase', 'order_created' ), false );
 				?>
 				<div class="bt-fields">
 					<?php
@@ -364,14 +364,14 @@ class Beyond_Tracking_Admin {
 				$this->fold_close();
 
 				// Google Ads enhanced conversions.
-				$this->fold_open( 'enhanced', 'megaphone', __( 'Google Ads enhanced conversions', 'beyond-tracking' ), __( 'Adds the email and phone typed in the contact form to the conversion. Google receives them hashed and matches them with signed-in users: more conversions attributed to your ads.', 'beyond-tracking' ), array(), false, 'enhanced', $this->options->is_enhanced_ready() );
+				$this->fold_open( 'enhanced', 'megaphone', __( 'Google Ads enhanced conversions', 'beyond-tracking' ), __( 'Adds the email and phone from the contact form, and the customer data of WooCommerce purchases, to the conversion. Google receives them hashed and matches them with signed-in users: more conversions attributed to your ads.', 'beyond-tracking' ), array(), false, 'enhanced', $this->options->is_enhanced_ready() );
 				?>
 				<div class="bt-fields">
 					<?php $this->text_field( 'phone_country', __( 'Default country code', 'beyond-tracking' ), '56', __( 'For phones typed without a country code. Chile 56, Peru 51, Mexico 52, Spain 34.', 'beyond-tracking' ) ); ?>
 				</div>
 				<ul class="bt-points">
 					<li><?php esc_html_e( 'In Google Ads: Goals → Settings → Enhanced conversions for leads → turn it on and choose "Google tag".', 'beyond-tracking' ); ?></li>
-					<li><?php esc_html_e( 'WooCommerce purchases already send the customer data.', 'beyond-tracking' ); ?></li>
+					<li><?php esc_html_e( 'WooCommerce purchases send the customer data only while this is on.', 'beyond-tracking' ); ?></li>
 					<li><?php esc_html_e( 'Requires the Google Ads ID in General. No token needed.', 'beyond-tracking' ); ?></li>
 				</ul>
 				<?php

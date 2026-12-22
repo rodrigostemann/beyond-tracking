@@ -289,7 +289,7 @@ msgid "Purchase"
 msgstr ""
 
 #: includes/class-beyond-tracking-admin.php:312
-msgid "On the thank-you page, once per order, with the order value, the products and the customer data for enhanced conversions."
+msgid "On the thank-you page, once per order, with the order value and the products. With enhanced conversions on, also the customer data for Google Ads."
 msgstr ""
 
 #: includes/class-beyond-tracking-admin.php:316
@@ -364,7 +364,7 @@ msgid "Google Ads enhanced conversions"
 msgstr ""
 
 #: includes/class-beyond-tracking-admin.php:365
-msgid "Adds the email and phone typed in the contact form to the conversion. Google receives them hashed and matches them with signed-in users: more conversions attributed to your ads."
+msgid "Adds the email and phone from the contact form, and the customer data of WooCommerce purchases, to the conversion. Google receives them hashed and matches them with signed-in users: more conversions attributed to your ads."
 msgstr ""
 
 #: includes/class-beyond-tracking-admin.php:368
@@ -380,7 +380,7 @@ msgid "In Google Ads: Goals → Settings → Enhanced conversions for leads → 
 msgstr ""
 
 #: includes/class-beyond-tracking-admin.php:372
-msgid "WooCommerce purchases already send the customer data."
+msgid "WooCommerce purchases send the customer data only while this is on."
 msgstr ""
 
 #: includes/class-beyond-tracking-admin.php:373

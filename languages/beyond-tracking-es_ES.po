@@ -283,8 +283,8 @@ msgid "Purchase"
 msgstr "Compra"
 
 #: includes/class-beyond-tracking-admin.php:312
-msgid "On the thank-you page, once per order, with the order value, the products and the customer data for enhanced conversions."
-msgstr "En la página de gracias, una vez por pedido, con el valor del pedido, los productos y los datos del cliente para las conversiones mejoradas."
+msgid "On the thank-you page, once per order, with the order value and the products. With enhanced conversions on, also the customer data for Google Ads."
+msgstr "En la página de gracias, una vez por pedido, con el valor del pedido y los productos. Con las conversiones mejoradas encendidas, también los datos del cliente para Google Ads."
 
 #: includes/class-beyond-tracking-admin.php:316
 #: includes/class-beyond-tracking-admin.php:681
@@ -358,8 +358,8 @@ msgid "Google Ads enhanced conversions"
 msgstr "Conversiones mejoradas de Google Ads"
 
 #: includes/class-beyond-tracking-admin.php:365
-msgid "Adds the email and phone typed in the contact form to the conversion. Google receives them hashed and matches them with signed-in users: more conversions attributed to your ads."
-msgstr "Agrega a la conversión el correo y el teléfono escritos en el formulario. Google los recibe cifrados y los cruza con usuarios conectados: más conversiones atribuidas a tus anuncios."
+msgid "Adds the email and phone from the contact form, and the customer data of WooCommerce purchases, to the conversion. Google receives them hashed and matches them with signed-in users: more conversions attributed to your ads."
+msgstr "Agrega a la conversión el correo y el teléfono del formulario, y los datos del cliente en las compras de WooCommerce. Google los recibe cifrados y los cruza con usuarios conectados: más conversiones atribuidas a tus anuncios."
 
 #: includes/class-beyond-tracking-admin.php:368
 msgid "Default country code"
@@ -374,8 +374,8 @@ msgid "In Google Ads: Goals → Settings → Enhanced conversions for leads → 
 msgstr "En Google Ads: Objetivos → Configuración → Conversiones avanzadas de clientes potenciales → actívalo y elige \"Etiqueta de Google\"."
 
 #: includes/class-beyond-tracking-admin.php:372
-msgid "WooCommerce purchases already send the customer data."
-msgstr "Las compras de WooCommerce ya envían los datos del cliente."
+msgid "WooCommerce purchases send the customer data only while this is on."
+msgstr "Las compras de WooCommerce envían los datos del cliente solo mientras esto está encendido."
 
 #: includes/class-beyond-tracking-admin.php:373
 msgid "Requires the Google Ads ID in General. No token needed."

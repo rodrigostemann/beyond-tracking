@@ -3,7 +3,7 @@
  * Plugin Name:          Beyond Tracking
  * Plugin URI:           https://www.beyondagency.cl
  * Description:          GA4, Google Ads, Meta Pixel and the ChatGPT Ads pixel with click, form and WooCommerce tracking, plus server-side events (Meta and OpenAI Conversions APIs, GA4 Measurement Protocol), Google Ads enhanced conversions, cookie consent and lead source. Built at Beyond Agency.
- * Version:              7.1.0
+ * Version:              7.1.1
  * Requires at least:    5.8
  * Requires PHP:         7.4
  * Author:               Rodrigo Stemann
@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'BEYOND_TRACKING_VERSION', '7.1.0' );
+define( 'BEYOND_TRACKING_VERSION', '7.1.1' );
 define( 'BEYOND_TRACKING_FILE', __FILE__ );
 define( 'BEYOND_TRACKING_DIR', plugin_dir_path( __FILE__ ) );
 define( 'BEYOND_TRACKING_URL', plugin_dir_url( __FILE__ ) );

@@ -298,14 +298,7 @@ class Beyond_Tracking_WooCommerce {
 		$pixel_id   = $this->options->get( 'fb_pixel_id' );
 		$debug      = $this->options->is_debug();
 
-		$user_data = array(
-			'email'        => $order->get_billing_email(),
-			'phone_number' => $order->get_billing_phone(),
-			'address'      => array(
-				'first_name' => $order->get_billing_first_name(),
-				'last_name'  => $order->get_billing_last_name(),
-			),
-		);
+		$user_data = $this->options->is_enhanced_ready() ? $this->user_data( $order ) : array();
 
 		$items       = array();
 		$fb_contents = array();
@@ -365,7 +358,9 @@ class Beyond_Tracking_WooCommerce {
 		<script>
 		jQuery(function(){
 			if (typeof gtag !== 'function') { return; }
+			<?php if ( $user_data ) : ?>
 			gtag('set', 'user_data', <?php echo wp_json_encode( $user_data ); ?>);
+			<?php endif; ?>
 			<?php if ( '' !== $send_to ) : ?>
 			gtag('event', 'conversion', <?php echo wp_json_encode( $ads_payload ); ?>);
 			<?php endif; ?>
@@ -387,5 +382,32 @@ class Beyond_Tracking_WooCommerce {
 		});
 		</script>
 		<?php
+	}
+
+	/**
+	 * Buyer's data for Google Ads enhanced conversions. The Google tag hashes it before sending.
+	 * The phone goes in international format (+56987654321), the only one Google accepts, and
+	 * empty fields are left out.
+	 *
+	 * @param WC_Order $order Order.
+	 * @return array
+	 */
+	private function user_data( $order ) {
+		$phone = Beyond_Tracking_Server::normalize_phone( $order->get_billing_phone(), $this->options->get( 'phone_country' ) );
+
+		return array_filter(
+			array(
+				'email'        => strtolower( trim( (string) $order->get_billing_email() ) ),
+				'phone_number' => '' !== $phone ? '+' . $phone : '',
+				'address'      => array_filter(
+					array(
+						'first_name'  => trim( (string) $order->get_billing_first_name() ),
+						'last_name'   => trim( (string) $order->get_billing_last_name() ),
+						'postal_code' => trim( (string) $order->get_billing_postcode() ),
+						'country'     => (string) $order->get_billing_country(),
+					)
+				),
+			)
+		);
 	}
 }

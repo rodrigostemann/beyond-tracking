@@ -4,7 +4,7 @@ Tags: google analytics, ga4, google ads, meta pixel, chatgpt ads
 Requires at least: 5.8
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 7.1.0
+Stable tag: 7.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -26,7 +26,7 @@ Optional, each with its own switch:
 
 * Meta Conversions API: the same events from the server, deduplicated with the Pixel through a shared event_id. Purchases are sent when the order is paid.
 * OpenAI Conversions API (ChatGPT Ads): WooCommerce purchases from the server, deduplicated with the pixel through the order ID.
-* Google Ads enhanced conversions for leads: email and phone from the contact form.
+* Google Ads enhanced conversions: email and phone from the contact form, and the customer data of WooCommerce purchases.
 * GA4 Measurement Protocol: purchases the browser could not send.
 * Cookie consent (Google Consent Mode v2 and the Pixel consent API), reading Complianz, CookieYes, Cookiebot and others. Off by default.
 * Lead source (campaign, click IDs, referrer, landing page) added to form emails.
@@ -41,6 +41,10 @@ Built by Rodrigo Stemann at Beyond Agency.
 3. Go to Settings → Beyond Tracking and enter your GA4 Measurement ID.
 
 == Changelog ==
+
+= 7.1.1 =
+* Enhanced conversions: the phone of a WooCommerce purchase goes in international format, the only one Google accepts, and the postcode and country are added.
+* The customer data of a purchase is sent to Google only while enhanced conversions are on. Stores that relied on it with the switch off need to turn it on.
 
 = 7.1.0 =
 * ChatGPT Ads (OpenAI) pixel: add its Pixel ID in General. Contact forms and WhatsApp go as lead_created, phone and email clicks as custom events with their GA4 names, and the WooCommerce funnel as contents_viewed, items_added, checkout_started and order_created (value in the currency's minor unit, the order as event_id).
